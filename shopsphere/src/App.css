@@ -1326,3 +1326,217 @@ button {
   border-color: #d97706;
   color: white;
 }
+.theme-btn {
+  padding: 12px 18px;
+  background: #f3f3f3;
+  color: #20201f;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.theme-btn:hover {
+  background: #e0e0e0;
+}
+
+
+/* =========================
+   DARK MODE
+========================= */
+
+.app[data-theme="dark"] {
+  background: #121212;
+  color: #f1f1f1;
+  min-height: 100vh;
+  color-scheme: dark;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Navbar */
+.app[data-theme="dark"] .navbar {
+  background: #1e1e1e;
+  border-color: #333;
+}
+
+.app[data-theme="dark"] .logo,
+.app[data-theme="dark"] h1,
+.app[data-theme="dark"] h2,
+.app[data-theme="dark"] h3,
+.app[data-theme="dark"] strong {
+  color: #f1f1f1;
+}
+
+/* Search */
+.app[data-theme="dark"] .search,
+.app[data-theme="dark"] input,
+.app[data-theme="dark"] textarea,
+.app[data-theme="dark"] select {
+  background: #292929;
+  color: #f1f1f1;
+  border-color: #444;
+}
+
+/* Buttons */
+.app[data-theme="dark"] .login-btn,
+.app[data-theme="dark"] .signup-btn,
+.app[data-theme="dark"] .theme-btn,
+.app[data-theme="dark"] .wishlist-btn,
+.app[data-theme="dark"] .continue-btn {
+  background: #292929;
+  color: #f1f1f1;
+  border-color: #444;
+}
+
+/* Hero */
+.app[data-theme="dark"] .hero {
+  background: #292929;
+}
+
+.app[data-theme="dark"] .hero h1,
+.app[data-theme="dark"] .hero-text {
+  color: #f1f1f1;
+}
+
+/* Category cards */
+.app[data-theme="dark"] .category-card,
+.app[data-theme="dark"] .product-card,
+.app[data-theme="dark"] .cart-item,
+.app[data-theme="dark"] .cart-summary,
+.app[data-theme="dark"] .empty-cart,
+.app[data-theme="dark"] .no-products {
+  background: #1e1e1e;
+  color: #f1f1f1;
+  border-color: #383838;
+}
+
+/* Product information */
+.app[data-theme="dark"] .product-info h3,
+.app[data-theme="dark"] .product-price,
+.app[data-theme="dark"] .cart-item-info h3,
+.app[data-theme="dark"] .item-subtotal {
+  color: #f1f1f1;
+}
+
+/* Filters */
+.app[data-theme="dark"] .filter-bar button {
+  background: #292929;
+  color: #f1f1f1;
+  border-color: #444;
+}
+
+.app[data-theme="dark"] .filter-bar .active-filter {
+  background: #c27b46;
+  color: white;
+}
+
+/* Checkout, payment and auth cards */
+.app[data-theme="dark"] .checkout-form,
+.app[data-theme="dark"] .checkout-summary,
+.app[data-theme="dark"] .payment-form,
+.app[data-theme="dark"] .payment-summary,
+.app[data-theme="dark"] .auth-card,
+.app[data-theme="dark"] .success-card,
+.app[data-theme="dark"] .product-details-container {
+  background: #1e1e1e;
+  color: #f1f1f1;
+  border-color: #383838;
+}
+
+/* General text */
+.app[data-theme="dark"] p,
+.app[data-theme="dark"] label,
+.app[data-theme="dark"] span {
+  color: inherit;
+}
+
+/* Footer */
+.app[data-theme="dark"] .footer {
+  background: #080808;
+}
+
+/* Smooth transition */
+.app,
+.app button,
+.app input,
+.app textarea,
+.app select,
+.app .product-card,
+.app .category-card {
+  transition: background-color 0.3s ease, color 0.3s ease,
+    border-color 0.3s ease;
+}
+/* DARK MODE: PAYMENT PAGE */
+.app[data-theme="dark"] .payment-options,
+.app[data-theme="dark"] .payment-option,
+.app[data-theme="dark"] .payment-fields,
+.app[data-theme="dark"] .card-extra-fields {
+  background: #1e1e1e;
+  color: #f1f1f1;
+  border-color: #444;
+}
+
+.app[data-theme="dark"] .payment-option h3,
+.app[data-theme="dark"] .payment-option p,
+.app[data-theme="dark"] .payment-options h3 {
+  color: #f1f1f1;
+}
+
+.app[data-theme="dark"] .cod-message {
+  background: #292929;
+  color: #f1f1f1;
+}
+
+/* DARK MODE: PRODUCT DETAILS */
+.app[data-theme="dark"] .product-details-container button,
+.app[data-theme="dark"] .product-details-info button {
+  background: #292929;
+  color: #f1f1f1;
+  border-color: #444;
+}
+
+.app[data-theme="dark"] .product-details-container button:hover {
+  background: #95633f;
+}
+.app[data-theme="dark"] .payment-section button {
+  background: #292929;
+  color: #f1f1f1;
+  border: 1px solid #444;
+}
+
+.app[data-theme="dark"] .payment-section button:hover {
+  background: #95633f;
+}
+
+/* DARK MODE: ALL BUTTONS */
+.app[data-theme="dark"] button {
+  background-color: #292929;
+  color: #f1f1f1;
+  border: 1px solid #444;
+  transition: all 0.3s ease;
+}
+
+.app[data-theme="dark"] button:hover {
+  background-color: #95633f;
+  color: #ffffff;
+  border-color: #95633f;
+}
+
+/* Primary action buttons */
+.app[data-theme="dark"] .continue-shopping-btn,
+.app[data-theme="dark"] .place-order-btn,
+.app[data-theme="dark"] .checkout-btn,
+.app[data-theme="dark"] .proceed-checkout-btn {
+  background-color: #95633f;
+  color: #ffffff;
+  border-color: #95633f;
+}
+
+.app[data-theme="dark"] .continue-shopping-btn:hover,
+.app[data-theme="dark"] .place-order-btn:hover,
+.app[data-theme="dark"] .checkout-btn:hover,
+.app[data-theme="dark"] .proceed-checkout-btn:hover {
+  background-color: #b47a50;
+  color: #ffffff;
+}

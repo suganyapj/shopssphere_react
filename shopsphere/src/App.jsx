@@ -1,9 +1,7 @@
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 import { ShopContext } from "./context/ShopContext";
-import products from "./data/products";
 import "./App.css";
-
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Cart from "./components/Cart";
@@ -27,8 +25,21 @@ function App() {
     moveToWishlist,
     cartCount,
     cartTotal,
+    products,
+    loading,
+    error,
   } = useContext(ShopContext);
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem("shopsphere-theme") || "light";
+  });
 
+  useEffect(() => {
+    localStorage.setItem("shopsphere-theme", theme);
+  }, [theme]);
+
+  function toggleTheme() {
+    setTheme((currentTheme) => (currentTheme === "light" ? "dark" : "light"));
+  }
   //const navigate = useNavigate();
 
   const [search, setSearch] = useState("");
@@ -54,16 +65,23 @@ function App() {
   ];
 
   return (
-    <div className="app">
+    <div className="app" data-theme={theme}>
       <Header
         search={search}
         setSearch={setSearch}
         cartCount={cartCount}
         wishlistCount={wishlist.length}
         setSelectedCategory={setSelectedCategory}
+        theme={theme}
+        toggleTheme={toggleTheme}
       />
 
       <main>
+         {loading ? (
+    <h2>Loading products...</h2>
+  ) : error ? (
+    <h2>Error: {error}</h2>
+  ) : (
         <Routes>
           <Route path="/login" element={<Login />} />
 
@@ -115,7 +133,7 @@ function App() {
           <Route path="*" element={<h2>404 - Page Not Found</h2>} />
           <Route path="/payment" element={<Payment />} />
           <Route path="/order-success" element={<OrderSuccess />} />
-        </Routes>
+        </Routes>)}
       </main>
 
       <Footer />

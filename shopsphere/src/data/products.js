@@ -322,6 +322,8 @@ const products = [
     rating: 4.4,
     image:
       "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=800&q=80",
+    description:
+      "A stylish table mirror to enhance the aesthetics of your home decor.",
   },
   {
     id: 31,

@@ -6,6 +6,8 @@ function Header({
   cartCount,
   wishlistCount,
   setSelectedCategory,
+  theme,
+  toggleTheme,
 }) {
   const navigate = useNavigate();
 
@@ -34,6 +36,9 @@ function Header({
 
       <button className="login-btn" onClick={() => navigate("/login")}>
         Login
+      </button>
+      <button className="theme-btn" onClick={toggleTheme}>
+        {theme === "light" ? "🌙 Dark Mode" : "☀️ Light Mode"}
       </button>
       <button className="signup-btn" onClick={() => navigate("/register")}>
         Sign Up

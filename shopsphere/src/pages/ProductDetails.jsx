@@ -1,5 +1,4 @@
 import { useParams, useNavigate } from "react-router-dom";
-import products from "../data/products";
 import { useContext } from "react";
 import { ShopContext } from "../context/ShopContext";
 import { useState } from "react";
@@ -7,9 +6,24 @@ function ProductDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [quantity, setQuantity] = useState(1);
-  const product = products.find((item) => item.id === Number(id));
+ 
+  // const { addToCart, wishlist, toggleWishlist } = useContext(ShopContext);
+const {
+  products,
+  loading,
+  error,
+  addToCart,
+  wishlist,
+  toggleWishlist,
+} = useContext(ShopContext);
+if (loading) {
+  return <h2>Loading product...</h2>;
+}
 
-  const { addToCart, wishlist, toggleWishlist } = useContext(ShopContext);
+if (error) {
+  return <h2>Error: {error}</h2>;
+}
+ const product = products.find((item) => item.id === Number(id));
 
   if (!product) {
     return (
