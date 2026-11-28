@@ -6,7 +6,8 @@
     "category": "Fashion",
     "rating": 4.5,
     "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
-    "description": "Comfortable everyday sneakers with a stylish design, lightweight feel and durable sole."
+    "description": "Comfortable everyday sneakers with a stylish design, lightweight feel and durable sole.",
+    "stock": 50
   },
   {
     "id": 2,
@@ -15,7 +16,8 @@
     "category": "Electronics",
     "rating": 4.6,
     "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
-    "description": "High-quality wireless headphones for an immersive audio experience."
+    "description": "High-quality wireless headphones for an immersive audio experience.",
+    "stock": 30
   },
   {
     "id": 3,
@@ -24,7 +26,8 @@
     "category": "Home & Living",
     "rating": 4.3,
     "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
-    "description": "A sleek and modern table lamp to brighten up your living space."
+    "description": "A sleek and modern table lamp to brighten up your living space.",
+    "stock": 30
   },
   {
     "id": 4,
@@ -33,7 +36,8 @@
     "category": "Beauty",
     "rating": 4.4,
     "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80",
-    "description": "A complete skincare set to keep your skin healthy and glowing."
+    "description": "A complete skincare set to keep your skin healthy and glowing.",
+    "stock": 30
   },
   {
     "id": 5,
@@ -42,7 +46,8 @@
     "category": "Fashion",
     "rating": 4.3,
     "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
-    "description": "A comfortable and stylish t-shirt for everyday wear."
+    "description": "A comfortable and stylish t-shirt for everyday wear.",
+    "stock": 100
   },
   {
     "id": 6,
@@ -51,7 +56,8 @@
     "category": "Fashion",
     "rating": 4.5,
     "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80",
-    "description": "A stylish and practical handbag for everyday use."
+    "description": "A stylish and practical handbag for everyday use.",
+    "stock": 20
   },
   {
     "id": 7,
@@ -60,7 +66,8 @@
     "category": "Fashion",
     "rating": 4.4,
     "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80",
-    "description": "Comfortable and stylish slim fit jeans for everyday wear."
+    "description": "Comfortable and stylish slim fit jeans for everyday wear.",
+    "stock": 40
   },
   {
     "id": 8,
@@ -69,7 +76,8 @@
     "category": "Fashion",
     "rating": 4.6,
     "image": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80",
-    "description": "A comfortable and stylish dress for everyday wear."
+    "description": "A comfortable and stylish dress for everyday wear.",
+    "stock": 25
   },
   {
     "id": 9,
@@ -78,7 +86,8 @@
     "category": "Fashion",
     "rating": 4.5,
     "image": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80",
-    "description": "A classic analog wrist watch for everyday use."
+    "description": "A classic analog wrist watch for everyday use.",
+    "stock": 30
   },
   {
     "id": 10,
@@ -87,7 +96,8 @@
     "category": "Fashion",
     "rating": 4.7,
     "image": "https://images.unsplash.com/photo-1463100099107-aa0980c362e6?auto=format&fit=crop&w=800&q=80",
-    "description": "Comfortable and stylish running shoes for sports activities."
+    "description": "Comfortable and stylish running shoes for sports activities.",
+    "stock": 30
   },
   {
     "id": 11,
@@ -96,7 +106,9 @@
     "category": "Fashion",
     "rating": 4.4,
     "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
-    "description": "A comfortable and stylish hoodie for everyday wear."
+    "description": "A comfortable and stylish hoodie for everyday wear.",
+    "stock": 30
+
   },
   {
     "id": 12,
@@ -105,7 +117,8 @@
     "category": "Fashion",
     "rating": 4.3,
     "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80",
-    "description": "A stylish pair of sunglasses for everyday use."
+    "description": "A stylish pair of sunglasses for everyday use.",
+    "stock": 30
   },
   {
     "id": 13,
@@ -114,7 +127,8 @@
     "category": "Fashion",
     "rating": 4.5,
     "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
-    "description": "A comfortable and stylish backpack for everyday use."
+    "description": "A comfortable and stylish backpack for everyday use.",
+    "stock": 30
   },
   {
     "id": 14,
@@ -123,7 +137,8 @@
     "category": "Electronics",
     "rating": 4.5,
     "image": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80",
-    "description": "A compact and powerful portable speaker for music on the go."
+    "description": "A compact and powerful portable speaker for music on the go.",
+    "stock": 30
   },
   {
     "id": 15,
@@ -132,7 +147,8 @@
     "category": "Electronics",
     "rating": 4.4,
     "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80",
-    "description": "A sleek and feature-rich smartwatch for everyday use."
+    "description": "A sleek and feature-rich smartwatch for everyday use.",
+    "stock": 30
   },
   {
     "id": 16,
@@ -141,7 +157,8 @@
     "category": "Electronics",
     "rating": 4.3,
     "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80",
-    "description": "A comfortable and responsive wireless keyboard for everyday use."
+    "description": "A comfortable and responsive wireless keyboard for everyday use.",
+    "stock": 30
   },
   {
     "id": 17,
@@ -150,7 +167,8 @@
     "category": "Electronics",
     "rating": 4.5,
     "image": "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80",
-    "description": "A high-performance gaming mouse for an immersive gaming experience."
+    "description": "A high-performance gaming mouse for an immersive gaming experience.",
+    "stock": 30
   },
   {
     "id": 18,
@@ -159,7 +177,8 @@
     "category": "Electronics",
     "rating": 4.7,
     "image": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80",
-    "description": "A high-quality digital camera for capturing stunning photos."
+    "description": "A high-quality digital camera for capturing stunning photos.",
+    "stock": 30
   },
   {
     "id": 19,
@@ -168,7 +187,8 @@
     "category": "Electronics",
     "rating": 4.6,
     "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
-    "description": "A powerful and feature-rich smartphone for everyday use."
+    "description": "A powerful and feature-rich smartphone for everyday use.",
+    "stock": 30
   },
   {
     "id": 20,
@@ -177,7 +197,8 @@
     "category": "Electronics",
     "rating": 4.8,
     "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80",
-    "description": "A high-performance laptop for work and entertainment."
+    "description": "A high-performance laptop for work and entertainment.",
+    "stock": 30
   },
   {
     "id": 21,
@@ -186,7 +207,8 @@
     "category": "Electronics",
     "rating": 4.4,
     "image": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800&q=80",
-    "description": "A versatile tablet for work and entertainment."
+    "description": "A versatile tablet for work and entertainment.",
+    "stock": 30
   },
   {
     "id": 22,
@@ -195,7 +217,8 @@
     "category": "Electronics",
     "rating": 4.5,
     "image": "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=800&q=80",
-    "description": "High-quality wireless earbuds for an immersive audio experience."
+    "description": "High-quality wireless earbuds for an immersive audio experience.",
+    "stock": 30
   },
   {
     "id": 23,
@@ -204,7 +227,8 @@
     "category": "Home & Living",
     "rating": 4.4,
     "image": "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=800&q=80",
-    "description": "A stylish flower vase to add a touch of elegance to your home decor."
+    "description": "A stylish flower vase to add a touch of elegance to your home decor.",
+    "stock": 30
   },
   {
     "id": 24,
@@ -213,7 +237,8 @@
     "category": "Home & Living",
     "rating": 4.3,
     "image": "https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?auto=format&fit=crop&w=800&q=80",
-    "description": "A contemporary wall clock to enhance the aesthetics of your living space."
+    "description": "A contemporary wall clock to enhance the aesthetics of your living space.",
+    "stock": 30
   },
   {
     "id": 25,
@@ -222,7 +247,8 @@
     "category": "Home & Living",
     "rating": 4.5,
     "image": "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=800&q=80",
-    "description": "A set of soft and comfortable cushions to add coziness to your home."
+    "description": "A set of soft and comfortable cushions to add coziness to your home.",
+    "stock": 30
   },
   {
     "id": 26,
@@ -231,7 +257,8 @@
     "category": "Home & Living",
     "rating": 4.7,
     "image": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80",
-    "description": "A stylish and comfortable sofa to elevate the look of your living room."
+    "description": "A stylish and comfortable sofa to elevate the look of your living room.",
+    "stock": 30
   },
   {
     "id": 27,
@@ -240,7 +267,8 @@
     "category": "Home & Living",
     "rating": 4.6,
     "image": "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=800&q=80",
-    "description": "A sturdy and elegant wooden dining table for your home."
+    "description": "A sturdy and elegant wooden dining table for your home.",
+    "stock": 30
   },
   {
     "id": 28,
@@ -249,7 +277,8 @@
     "category": "Home & Living",
     "rating": 4.3,
     "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=800&q=80",
-    "description": "A beautiful ceramic coffee mug for your morning brew."
+    "description": "A beautiful ceramic coffee mug for your morning brew.",
+    "stock": 30
   },
   {
     "id": 29,
@@ -258,7 +287,8 @@
     "category": "Home & Living",
     "rating": 4.5,
     "image": "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=800&q=80",
-    "description": "A vibrant indoor plant to bring life to your living space."
+    "description": "A vibrant indoor plant to bring life to your living space.",
+    "stock": 30
   },
   {
     "id": 30,
@@ -267,7 +297,8 @@
     "category": "Home & Living",
     "rating": 4.4,
     "image": "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=800&q=80",
-    "description": "A stylish table mirror to enhance the aesthetics of your home decor."
+    "description": "A stylish table mirror to enhance the aesthetics of your home decor.",
+    "stock": 30
   },
   {
     "id": 31,
@@ -276,7 +307,8 @@
     "category": "Home & Living",
     "rating": 4.6,
     "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
-    "description": "A sleek and modern floor lamp to provide ambient lighting for your home."
+    "description": "A sleek and modern floor lamp to provide ambient lighting for your home.",
+    "stock": 30
   },
   {
     "id": 32,
@@ -285,7 +317,8 @@
     "category": "Beauty",
     "rating": 4.5,
     "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80",
-    "description": "A lightweight and hydrating face moisturizer for daily use."
+    "description": "A lightweight and hydrating face moisturizer for daily use.",
+    "stock": 30
   },
   {
     "id": 33,
@@ -294,7 +327,8 @@
     "category": "Beauty",
     "rating": 4.6,
     "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80",
-    "description": "A potent vitamin C serum to brighten and rejuvenate your skin."
+    "description": "A potent vitamin C serum to brighten and rejuvenate your skin.",
+    "stock": 30
   },
   {
     "id": 34,
@@ -303,7 +337,8 @@
     "category": "Beauty",
     "rating": 4.4,
     "image": "https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=800&q=80",
-    "description": "A gentle face cleanser to remove impurities and keep your skin fresh."
+    "description": "A gentle face cleanser to remove impurities and keep your skin fresh.",
+    "stock": 30
   },
   {
     "id": 35,
@@ -312,7 +347,8 @@
     "category": "Beauty",
     "rating": 4.7,
     "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
-    "description": "A broad-spectrum sunscreen to protect your skin from harmful UV rays."
+    "description": "A broad-spectrum sunscreen to protect your skin from harmful UV rays.",
+    "stock": 30
   },
   {
     "id": 36,
@@ -321,7 +357,8 @@
     "category": "Beauty",
     "rating": 4.3,
     "image": "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=800&q=80",
-    "description": "A soothing face toner to refresh and balance your skin."
+    "description": "A soothing face toner to refresh and balance your skin.",
+    "stock": 30
   },
   {
     "id": 37,
@@ -330,7 +367,8 @@
     "category": "Beauty",
     "rating": 4.5,
     "image": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=800&q=80",
-    "description": "A vibrant collection of lipsticks to suit every occasion."
+    "description": "A vibrant collection of lipsticks to suit every occasion.",
+    "stock": 25
   },
   {
     "id": 38,
@@ -339,7 +377,8 @@
     "category": "Beauty",
     "rating": 4.4,
     "image": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80",
-    "description": "A comprehensive set of makeup brushes for all your beauty needs."
+    "description": "A comprehensive set of makeup brushes for all your beauty needs.",
+    "stock": 20
   },
   {
     "id": 39,
@@ -348,7 +387,8 @@
     "category": "Beauty",
     "rating": 4.3,
     "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80",
-    "description": "A nourishing face mask to deeply hydrate and revitalize your skin."
+    "description": "A nourishing face mask to deeply hydrate and revitalize your skin.",
+    "stock": 20
   },
   {
     "id": 40,
@@ -357,6 +397,7 @@
     "category": "Beauty",
     "rating": 4.6,
     "image": "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80",
-    "description": "A luxurious perfume for women to captivate and enchant."
+    "description": "A luxurious perfume for women to captivate and enchant.",
+    "stock": 15
   }
 ]

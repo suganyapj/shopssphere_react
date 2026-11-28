@@ -1,4 +1,4 @@
-
+import api from "../services/api.js";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 
@@ -9,31 +9,40 @@ function Login() {
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
 
-  function handleLogin(e) {
-    e.preventDefault();
+ async function handleLogin(e) {
+  e.preventDefault();
 
-    const newErrors = {};
+  const newErrors = {};
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    // Email validation
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailPattern.test(email)) {
-      newErrors.email = "Please enter a valid email address.";
-    }
-
-    // Password validation
-    if (password.length < 6) {
-      newErrors.password = "Password must contain at least 6 characters.";
-    }
-
-    setErrors(newErrors);
-
-    if (Object.keys(newErrors).length > 0) {
-      return;
-    }
-
-    alert("Login functionality will be connected to Go backend later.");
+  if (!emailPattern.test(email)) {
+    newErrors.email = "Please enter a valid email address.";
   }
+
+  if (password.length < 6) {
+    newErrors.password = "Password must contain at least 6 characters.";
+  }
+
+  setErrors(newErrors);
+
+  if (Object.keys(newErrors).length > 0) {
+    return;
+  }
+
+  try {
+    const response = await api.post("/login", {
+      email,
+      password,
+    });
+
+    localStorage.setItem("token", response.data.token);
+
+    alert("Login successful!");
+    navigate("/");
+  } catch (error) {
+    alert(error.response?.data?.error || "Login failed. Please try again.");
+  }
+}
 
   return (
     <section className="auth-section">

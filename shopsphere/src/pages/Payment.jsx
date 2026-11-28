@@ -1,5 +1,6 @@
+import api from "../services/api";
 import { useContext, useState } from "react";
-import { useNavigate,useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { ShopContext } from "../context/ShopContext";
 function Payment() {
   const { cart, cartCount, cartTotal, clearCart } = useContext(ShopContext);
@@ -7,32 +8,123 @@ function Payment() {
   const location = useLocation();
   const address = location.state?.address;
   const [paymentMethod, setPaymentMethod] = useState("upi");
+  const [loading, setLoading] = useState(false);
 
-  
-function handlePayment(e) {
-  e.preventDefault();
+  async function handlePayment(e) {
+    e.preventDefault();
 
-  if (!address) {
-    alert("Delivery address is missing. Please enter your address again.");
-    navigate("/checkout");
-    return;
+    if (!address) {
+      alert("Delivery address is missing. Please enter your address again.");
+      navigate("/checkout");
+      return;
+    }
+
+    if (cart.length === 0) {
+      alert("Your cart is empty.");
+      navigate("/cart");
+      return;
+    }
+
+    if (paymentMethod === "cod") {
+      alert("Cash on Delivery will be integrated separately.");
+      return;
+    }
+
+    if (!window.Razorpay) {
+      alert("Razorpay Checkout could not be loaded. Please refresh the page.");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      // 1. Create ShopSphere order
+      const orderResponse = await api.post("/orders", {
+        items: cart.map((item) => ({
+          product_id: Number(item.id),
+          quantity: Number(item.quantity),
+        })),
+      });
+
+      const shopOrder = orderResponse.data.order;
+
+      // 2. Create Razorpay order
+      const paymentResponse = await api.post("/payments/create-order", {
+        order_id: shopOrder.id,
+      });
+
+      const razorpayOrder = paymentResponse.data.order;
+
+      // 3. Open Razorpay Checkout
+      const options = {
+        key: import.meta.env.VITE_RAZORPAY_KEY_ID,
+        amount: razorpayOrder.amount,
+        currency: razorpayOrder.currency,
+        name: "ShopSphere",
+        description: `Payment for order ${shopOrder.id}`,
+        order_id: razorpayOrder.id,
+
+        handler: async function (paymentResult) {
+          try {
+            // 4. Verify payment through Go backend
+            const verifyResponse = await api.post("/payments/verify", {
+              razorpay_order_id: paymentResult.razorpay_order_id,
+              razorpay_payment_id: paymentResult.razorpay_payment_id,
+              razorpay_signature: paymentResult.razorpay_signature,
+            });
+
+            const actualPaymentMethod = verifyResponse.data.payment_method;
+            console.log("Payment verification response:", verifyResponse.data);
+            // 5. Clear cart only after successful verification
+            clearCart();
+
+            const order = {
+              orderId: shopOrder.id,
+              items: shopOrder.items,
+              totalItems: cartCount,
+              totalAmount: shopOrder.total_amount,
+              address,
+              paymentMethod: actualPaymentMethod,
+              orderDate: new Date().toLocaleString("en-IN"),
+            };
+
+            navigate("/order-success", {
+              state: { order },
+            });
+          } catch (error) {
+            console.error("Payment verification failed:", error);
+            alert(
+              error.response?.data?.error ||
+                "Payment verification failed. Please contact support before retrying.",
+            );
+          } finally {
+            setLoading(false);
+          }
+        },
+
+        modal: {
+          ondismiss: function () {
+            setLoading(false);
+            alert("Payment window closed. Your order remains pending.");
+          },
+        },
+
+        theme: {
+          color: "#3399cc",
+        },
+      };
+
+      const razorpay = new window.Razorpay(options);
+      razorpay.open();
+    } catch (error) {
+      console.error("Order/payment creation failed:", error);
+      alert(
+        error.response?.data?.error ||
+          "Unable to start payment. Please try again.",
+      );
+      setLoading(false);
+    }
   }
-
-  const order = {
-    orderId: `SS${Date.now()}`,
-    items: cart.map((item) => ({ ...item })),
-    totalItems: cartCount,
-    totalAmount: cartTotal,
-    address: address,
-    paymentMethod: paymentMethod,
-    orderDate: new Date().toLocaleString("en-IN"),
-  };
-clearCart();
-  navigate("/order-success", {
-    state: { order },
-  });
-}
-
 
   return (
     <section className="payment-section">
@@ -70,12 +162,12 @@ clearCart();
               </div>
             </label>
 
-            {paymentMethod === "upi" && (
+            {/* {paymentMethod === "upi" && (
               <div className="payment-fields">
                 <label>UPI ID</label>
                 <input type="text" placeholder="example@upi" required />
               </div>
-            )}
+            )} */}
 
             {/* Card */}
             <label
@@ -100,7 +192,7 @@ clearCart();
               </div>
             </label>
 
-            {paymentMethod === "card" && (
+            {/* {paymentMethod === "card" && (
               <div className="payment-fields">
                 <label>Cardholder Name</label>
                 <input type="text" placeholder="Name on card" required />
@@ -135,7 +227,7 @@ clearCart();
                   </div>
                 </div>
               </div>
-            )}
+            )} */}
 
             {/* Cash on Delivery */}
             <label
@@ -166,8 +258,14 @@ clearCart();
               </div>
             )}
 
-            <button type="submit" className="place-order-btn">
-              Place Order · ₹{cartTotal.toLocaleString("en-IN")}
+            <button
+              type="submit"
+              className="place-order-btn"
+              disabled={loading}
+            >
+              {loading
+                ? "Processing..."
+                : `Place Order · ₹${cartTotal.toLocaleString("en-IN")}`}
             </button>
 
             <button
@@ -209,7 +307,7 @@ clearCart();
           </div>
 
           <div className="secure-payment-note">
-            🔒 Your payment details are not processed or stored in this demo.
+            🔒 Payments are securely processed through Razorpay.
           </div>
         </div>
       </div>

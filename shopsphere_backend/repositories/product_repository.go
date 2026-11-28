@@ -1,5 +1,4 @@
 package repositories
-
 import (
         "errors"
 	"shopsphere_backend/config"
@@ -119,4 +118,23 @@ func DeleteProduct(id int) error {
     result := config.DB.Delete(&models.Product{}, id)
 
     return result.Error
+}
+
+
+
+func CreateUser(user *models.User) error {
+    result := config.DB.Create(user)
+    return result.Error
+}
+
+func GetUserByEmail(email string) (models.User, error) {
+    var user models.User
+
+    result := config.DB.Where("email = ?", email).First(&user)
+
+    if result.Error != nil {
+        return user, result.Error
+    }
+
+    return user, nil
 }

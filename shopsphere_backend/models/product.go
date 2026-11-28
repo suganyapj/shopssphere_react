@@ -8,6 +8,7 @@ type Product struct {
     Rating      float64 `json:"rating" binding:"gte=0,lte=5"`
     Image       string  `json:"image" binding:"required"`
     Description string  `json:"description" binding:"required"`
+     Stock int `json:"stock" gorm:"not null;default:0"`
 }
 
 

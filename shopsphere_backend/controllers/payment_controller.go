@@ -1,0 +1,185 @@
+package controllers
+
+import (
+	"net/http"
+"strconv"
+	"shopsphere_backend/services"
+
+	"github.com/gin-gonic/gin"
+)
+
+type CreatePaymentRequest struct {
+	OrderID uint `json:"order_id" binding:"required,gt=0"`
+}
+
+func CreatePayment(c *gin.Context) {
+	var req CreatePaymentRequest
+
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": "Invalid order ID",
+		})
+		return
+	}
+
+	userIDValue, exists := c.Get("user_id")
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{
+			"error": "User not authenticated",
+		})
+		return
+	}
+
+	userIDFloat, ok := userIDValue.(float64)
+	if !ok {
+		c.JSON(http.StatusUnauthorized, gin.H{
+			"error": "Invalid user ID",
+		})
+		return
+	}
+
+	result, err := services.CreateRazorpayOrder(
+		req.OrderID,
+		uint(userIDFloat),
+	)
+
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": err.Error(),
+		})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": "Payment order created successfully",
+		"order":   result,
+	})
+}
+
+type VerifyPaymentRequest struct {
+	RazorpayOrderID   string `json:"razorpay_order_id" binding:"required"`
+	RazorpayPaymentID string `json:"razorpay_payment_id" binding:"required"`
+	RazorpaySignature string `json:"razorpay_signature" binding:"required"`
+}
+
+func VerifyPayment(c *gin.Context) {
+	var req VerifyPaymentRequest
+
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": "Invalid payment details",
+		})
+		return
+	}
+
+	isValid := services.VerifyRazorpayPayment(
+		req.RazorpayOrderID,
+		req.RazorpayPaymentID,
+		req.RazorpaySignature,
+	)
+
+	if !isValid {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": "Payment signature verification failed",
+		})
+		return
+	}
+	paymentStatus, method, err := services.CheckRazorpayPaymentStatus(
+		req.RazorpayPaymentID,
+		req.RazorpayOrderID,
+	)
+
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": "Unable to verify payment status with Razorpay",
+		})
+		return
+	}
+
+	if paymentStatus != "captured" {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error":  "Payment has not been captured",
+			"status": paymentStatus,
+		})
+		return
+	}
+	userIDValue, exists := c.Get("user_id")
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{
+			"error": "User not authenticated",
+		})
+		return
+	}
+
+	userIDFloat, ok := userIDValue.(float64)
+	if !ok {
+		c.JSON(http.StatusUnauthorized, gin.H{
+			"error": "Invalid user ID",
+		})
+		return
+	}
+
+	err = services.UpdatePaymentStatus(
+		req.RazorpayOrderID,
+		req.RazorpayPaymentID,	method,
+		uint(userIDFloat),
+	)
+
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": err.Error(),
+		})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{
+    "message":        "Payment signature verified successfully",
+    "payment_status": paymentStatus,
+    "payment_method": method,
+})
+}
+
+
+
+func GetPaymentByOrderID(c *gin.Context) {
+	orderID, err := strconv.ParseUint(c.Param("id"), 10, 32)
+	if err != nil || orderID == 0 {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": "Invalid order ID",
+		})
+		return
+	}
+
+	userIDValue, exists := c.Get("user_id")
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{
+			"error": "User not authenticated",
+		})
+		return
+	}
+
+	userIDFloat, ok := userIDValue.(float64)
+	if !ok {
+		c.JSON(http.StatusUnauthorized, gin.H{
+			"error": "Invalid user ID",
+		})
+		return
+	}
+
+	payment, err := services.GetPaymentByOrderID(
+		uint(orderID),
+		uint(userIDFloat),
+	)
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{
+			"error": "Payment not found",
+		})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"order_id": payment.OrderID,
+		"status":   payment.Status,
+		"method":   payment.Method,
+		"amount":   payment.Amount,
+	})
+}

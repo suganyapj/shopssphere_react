@@ -1,19 +1,34 @@
-
 import { useLocation, useNavigate } from "react-router-dom";
-
+import { useEffect, useState } from "react";
+import api from "../services/api";
 function OrderSuccess() {
   const location = useLocation();
   const navigate = useNavigate();
 
   const order = location.state?.order;
+  const [actualPaymentMethod, setActualPaymentMethod] = useState(
+    order?.paymentMethod || "ONLINE PAYMENT",
+  );
 
+  useEffect(() => {
+    if (!order?.orderId) return;
+
+    async function fetchPaymentMethod() {
+      try {
+        const response = await api.get(`/payments/${order.orderId}`);
+        setActualPaymentMethod(response.data.method);
+      } catch (error) {
+        console.error("Unable to fetch payment method:", error);
+      }
+    }
+
+    fetchPaymentMethod();
+  }, [order?.orderId]);
   if (!order) {
     return (
       <section className="order-success">
         <h2>No order details found</h2>
-        <button onClick={() => navigate("/")}>
-          Back to Shopping
-        </button>
+        <button onClick={() => navigate("/")}>Back to Shopping</button>
       </section>
     );
   }
@@ -38,7 +53,7 @@ function OrderSuccess() {
 
           <p>
             <strong>Payment Method:</strong>{" "}
-            {order.paymentMethod.toUpperCase()}
+            {actualPaymentMethod.replace("_", " ").toUpperCase()}
           </p>
 
           <p>
@@ -46,8 +61,8 @@ function OrderSuccess() {
           </p>
 
           <p>
-            <strong>Total Amount:</strong>{" "}
-            ₹{order.totalAmount.toLocaleString("en-IN")}
+            <strong>Total Amount:</strong> ₹
+            {order.totalAmount.toLocaleString("en-IN")}
           </p>
         </div>
 
@@ -55,7 +70,9 @@ function OrderSuccess() {
           <h3>Delivery Address</h3>
 
           <p>{order.address.fullName}</p>
-          <p>{order.address.house}, {order.address.street}</p>
+          <p>
+            {order.address.house}, {order.address.street}
+          </p>
           <p>
             {order.address.city}, {order.address.state} -{" "}
             {order.address.pinCode}
@@ -68,7 +85,9 @@ function OrderSuccess() {
 
           {order.items.map((item) => (
             <div className="ordered-product" key={item.id}>
-              <span>{item.name} × {item.quantity}</span>
+              <span>
+                {item.name} × {item.quantity}
+              </span>
 
               <strong>
                 ₹{(item.price * item.quantity).toLocaleString("en-IN")}
@@ -77,10 +96,7 @@ function OrderSuccess() {
           ))}
         </div>
 
-        <button
-          className="continue-shopping-btn"
-          onClick={() => navigate("/")}
-        >
+        <button className="continue-shopping-btn" onClick={() => navigate("/")}>
           Continue Shopping
         </button>
       </div>
