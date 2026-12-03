@@ -39,14 +39,63 @@ function Payment() {
 
     try {
       // 1. Create ShopSphere order
-      const orderResponse = await api.post("/orders", {
-        items: cart.map((item) => ({
-          product_id: Number(item.id),
-          quantity: Number(item.quantity),
-        })),
-      });
+      // 1. Reuse existing pending ShopSphere order if available
+      let shopOrder;
 
-      const shopOrder = orderResponse.data.order;
+      const savedOrderID = sessionStorage.getItem(
+        "shopsphere_pending_order_id",
+      );
+
+      if (savedOrderID) {
+        try {
+          const existingResponse = await api.get(`/orders/${savedOrderID}`);
+
+          const existingOrder = existingResponse.data.order;
+          const orderItems = existingOrder.items || [];
+
+          const cartMatchesOrder =
+            orderItems.length === cart.length &&
+            cart.every((cartItem) =>
+              orderItems.some(
+                (orderItem) =>
+                  Number(orderItem.product_id) === Number(cartItem.id) &&
+                  Number(orderItem.quantity) === Number(cartItem.quantity),
+              ),
+            );
+
+         if (
+  existingOrder.status === "pending" &&
+  (existingOrder.payment_status === "unpaid" ||
+    existingOrder.payment_status === "failed") &&
+  cartMatchesOrder
+) {
+            shopOrder = existingOrder;
+
+            console.log("Reusing ShopSphere order:", shopOrder.id);
+          } else {
+            sessionStorage.removeItem("shopsphere_pending_order_id");
+          }
+        } catch {
+          sessionStorage.removeItem("shopsphere_pending_order_id");
+        }
+      }
+
+      // Create a new order only when no reusable order exists
+      if (!shopOrder) {
+        const orderResponse = await api.post("/orders", {
+          items: cart.map((item) => ({
+            product_id: Number(item.id),
+            quantity: Number(item.quantity),
+          })),
+        });
+
+        shopOrder = orderResponse.data.order;
+        console.log("Created ShopSphere order:", shopOrder.id);
+        sessionStorage.setItem(
+          "shopsphere_pending_order_id",
+          String(shopOrder.id),
+        );
+      }
 
       // 2. Create Razorpay order
       const paymentResponse = await api.post("/payments/create-order", {
@@ -54,6 +103,7 @@ function Payment() {
       });
 
       const razorpayOrder = paymentResponse.data.order;
+      console.log("Razorpay order ID:", razorpayOrder.id);
 
       // 3. Open Razorpay Checkout
       const options = {
@@ -65,6 +115,12 @@ function Payment() {
         order_id: razorpayOrder.id,
 
         handler: async function (paymentResult) {
+          console.log("Razorpay Order ID:", paymentResult.razorpay_order_id);
+          console.log(
+            "Razorpay Payment ID:",
+            paymentResult.razorpay_payment_id,
+          );
+          console.log("Razorpay Signature:", paymentResult.razorpay_signature);
           try {
             // 4. Verify payment through Go backend
             const verifyResponse = await api.post("/payments/verify", {
@@ -75,6 +131,7 @@ function Payment() {
 
             const actualPaymentMethod = verifyResponse.data.payment_method;
             console.log("Payment verification response:", verifyResponse.data);
+            sessionStorage.removeItem("shopsphere_pending_order_id");
             // 5. Clear cart only after successful verification
             clearCart();
 
@@ -115,6 +172,18 @@ function Payment() {
       };
 
       const razorpay = new window.Razorpay(options);
+
+      // Handle payment failure
+      razorpay.on("payment.failed", function (response) {
+        console.error("Payment failed:", response.error);
+
+        setLoading(false);
+
+        alert(
+          response.error.description || "Payment failed. Please try again.",
+        );
+      });
+
       razorpay.open();
     } catch (error) {
       console.error("Order/payment creation failed:", error);

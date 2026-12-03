@@ -36,7 +36,22 @@ func GetOrderByID(orderID uint) (models.Order, error) {
     return order, result.Error
 }
 
+func GetPendingOrdersByUserID(userID uint) ([]models.Order, error) {
+    var orders []models.Order
 
+    err := config.DB.
+        Preload("Items").
+        Where(
+            "user_id = ? AND status = ? AND payment_status = ?",
+            userID,
+            "pending",
+            "unpaid",
+        ).
+        Order("created_at DESC").
+        Find(&orders).Error
+
+    return orders, err
+}
 func UpdateOrderStatus(orderID uint, status string) error {
     return config.DB.Transaction(func(tx *gorm.DB) error {
 

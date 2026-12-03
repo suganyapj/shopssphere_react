@@ -13,6 +13,15 @@ function ShopProvider({ children }) {
         setLoading(true);
         const data = await getProducts();
         setProducts(data);
+        console.log("Total products loaded:", data.length);
+
+        console.log(
+          "Products by category:",
+          data.reduce((result, product) => {
+            result[product.category] = (result[product.category] || 0) + 1;
+            return result;
+          }, {}),
+        );
       } catch (error) {
         setError(error.message);
       } finally {

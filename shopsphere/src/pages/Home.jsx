@@ -11,6 +11,9 @@ function Home({
   addToCart,
   toggleWishlist,
   setSearch,
+   currentPage,
+  totalPages,
+  setCurrentPage,
 }) {
   return (
     <>
@@ -32,6 +35,31 @@ function Home({
         toggleWishlist={toggleWishlist}
         setSearch={setSearch}
       />
+      {totalPages > 1 && (
+   <div className="pagination">
+    <button
+      className="pagination-btn"
+      onClick={() => setCurrentPage(currentPage - 1)}
+      disabled={currentPage === 1}
+    >
+      Previous
+    </button>
+
+    <span className="pagination-info">
+      Page {currentPage} of {totalPages}
+    </span>
+
+    <button
+      className="pagination-btn"
+      onClick={() => setCurrentPage(currentPage + 1)}
+      disabled={currentPage === totalPages}
+    >
+      Next
+    </button>
+  </div>
+)}
+    
+    
     </>
   );
 }

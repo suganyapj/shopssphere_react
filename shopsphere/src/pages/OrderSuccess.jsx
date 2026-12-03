@@ -1,14 +1,19 @@
+
 import { useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import api from "../services/api";
+
 function OrderSuccess() {
   const location = useLocation();
   const navigate = useNavigate();
 
   const order = location.state?.order;
+
   const [actualPaymentMethod, setActualPaymentMethod] = useState(
     order?.paymentMethod || "ONLINE PAYMENT",
   );
+
+  const [downloading, setDownloading] = useState(false);
 
   useEffect(() => {
     if (!order?.orderId) return;
@@ -24,6 +29,41 @@ function OrderSuccess() {
 
     fetchPaymentMethod();
   }, [order?.orderId]);
+
+  async function handleDownloadInvoice() {
+    try {
+      setDownloading(true);
+
+      const response = await api.get(
+        `/invoices/${order.orderId}/pdf`,
+        {
+          responseType: "blob",
+        },
+      );
+
+      const pdfBlob = new Blob([response.data], {
+        type: "application/pdf",
+      });
+
+      const downloadUrl = window.URL.createObjectURL(pdfBlob);
+
+      const link = document.createElement("a");
+      link.href = downloadUrl;
+      link.download = `ShopSphere-Invoice-${order.orderId}.pdf`;
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      window.URL.revokeObjectURL(downloadUrl);
+    } catch (error) {
+      console.error("Invoice download failed:", error);
+      alert("Unable to download invoice. Please try again.");
+    } finally {
+      setDownloading(false);
+    }
+  }
+
   if (!order) {
     return (
       <section className="order-success">
@@ -96,7 +136,18 @@ function OrderSuccess() {
           ))}
         </div>
 
-        <button className="continue-shopping-btn" onClick={() => navigate("/")}>
+        <button
+          className="continue-shopping-btn"
+          onClick={handleDownloadInvoice}
+          disabled={downloading}
+        >
+          {downloading ? "Downloading..." : "Download Invoice PDF"}
+        </button>
+
+        <button
+          className="continue-shopping-btn"
+          onClick={() => navigate("/")}
+        >
           Continue Shopping
         </button>
       </div>

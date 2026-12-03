@@ -57,7 +57,7 @@ func CreateOrder(c *gin.Context) {
 		})
 	}
 
-	if err := services.CreateOrder(&order); err != nil {
+	if err := services.GetOrCreateOrder(&order); err != nil {
 
 		if err.Error() == "insufficient stock" {
 			c.JSON(http.StatusConflict, gin.H{

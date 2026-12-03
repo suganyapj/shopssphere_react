@@ -57,6 +57,45 @@ func CreateOrder(order *models.Order) error {
 		return nil
 	})
 }
+func SameOrderItems(existingItems []models.OrderItem, newItems []models.OrderItem) bool {
+    if len(existingItems) != len(newItems) {
+        return false
+    }
+
+    existingMap := make(map[uint]int)
+
+    for _, item := range existingItems {
+        existingMap[item.ProductID] = item.Quantity
+    }
+
+    for _, item := range newItems {
+        if existingMap[item.ProductID] != item.Quantity {
+            return false
+        }
+    }
+
+    return true
+}
+func GetOrCreateOrder(order *models.Order) error {
+    existingOrders, err := repositories.GetPendingOrdersByUserID(order.UserID)
+
+    if err != nil {
+        return err
+    }
+
+    // Search all pending orders for matching cart items.
+    for _, existingOrder := range existingOrders {
+        if SameOrderItems(existingOrder.Items, order.Items) {
+            *order = existingOrder
+
+            return nil
+        }
+    }
+
+    // No matching pending order found.
+    // Create a new order and deduct stock once.
+    return CreateOrder(order)
+}
 
 
 func GetOrdersByUserID(userID uint) ([]models.Order, error) {

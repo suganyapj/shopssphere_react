@@ -183,3 +183,43 @@ func GetPaymentByOrderID(c *gin.Context) {
 		"amount":   payment.Amount,
 	})
 }
+func RazorpayWebhook(c *gin.Context) {
+    payload, err := c.GetRawData()
+    if err != nil {
+        c.JSON(http.StatusBadRequest, gin.H{
+            "error": "Unable to read webhook payload",
+        })
+        return
+    }
+
+    signature := c.GetHeader("X-Razorpay-Signature")
+
+    if !services.VerifyRazorpayWebhook(payload, signature) {
+        c.JSON(http.StatusUnauthorized, gin.H{
+            "error": "Invalid webhook signature",
+        })
+        return
+    }
+
+    eventID := c.GetHeader("X-Razorpay-Event-Id")
+
+    event, err := services.ParseRazorpayWebhook(payload)
+    if err != nil {
+        c.JSON(http.StatusBadRequest, gin.H{
+            "error": "Invalid webhook payload",
+        })
+        return
+    }
+
+    err = services.ProcessRazorpayWebhook(eventID, event)
+    if err != nil {
+        c.JSON(http.StatusInternalServerError, gin.H{
+            "error": "Webhook processing failed",
+        })
+        return
+    }
+
+    c.JSON(http.StatusOK, gin.H{
+        "message": "Webhook processed successfully",
+    })
+}

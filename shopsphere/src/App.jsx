@@ -41,9 +41,22 @@ function App() {
     setTheme((currentTheme) => (currentTheme === "light" ? "dark" : "light"));
   }
   //const navigate = useNavigate();
+const [search, setSearch] = useState("");
+const [selectedCategory, setSelectedCategory] = useState("All");
 
-  const [search, setSearch] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All");
+const [currentPage, setCurrentPage] = useState(1);
+const productsPerPage = 10;
+function handleSearchChange(value) {
+  setSearch(value);
+  setCurrentPage(1);
+}
+
+function handleCategoryChange(category) {
+  setSelectedCategory(category);
+  setCurrentPage(1);
+}
+
+ 
 
   // Filter products by search and category
   const filteredProducts = products.filter((product) => {
@@ -56,7 +69,14 @@ function App() {
 
     return matchesSearch && matchesCategory;
   });
+  const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
 
+  const startIndex = (currentPage - 1) * productsPerPage;
+
+  const currentProducts = filteredProducts.slice(
+    startIndex,
+    startIndex + productsPerPage,
+  );
   const categories = [
     { name: "Fashion", emoji: "👟" },
     { name: "Electronics", emoji: "🎧" },
@@ -68,72 +88,76 @@ function App() {
     <div className="app" data-theme={theme}>
       <Header
         search={search}
-        setSearch={setSearch}
+        setSearch={handleSearchChange}
         cartCount={cartCount}
         wishlistCount={wishlist.length}
-        setSelectedCategory={setSelectedCategory}
+        setSelectedCategory={handleCategoryChange}
         theme={theme}
         toggleTheme={toggleTheme}
       />
 
       <main>
-         {loading ? (
-    <h2>Loading products...</h2>
-  ) : error ? (
-    <h2>Error: {error}</h2>
-  ) : (
-        <Routes>
-          <Route path="/login" element={<Login />} />
+        {loading ? (
+          <h2>Loading products...</h2>
+        ) : error ? (
+          <h2>Error: {error}</h2>
+        ) : (
+          <Routes>
+            <Route path="/login" element={<Login />} />
 
-          <Route path="/register" element={<Register />} />
-          <Route
-            path="/"
-            element={
-              <Home
-                filteredProducts={filteredProducts}
-                categories={categories}
-                selectedCategory={selectedCategory}
-                setSelectedCategory={setSelectedCategory}
-                wishlist={wishlist}
-                addToCart={addToCart}
-                toggleWishlist={toggleWishlist}
-                setSearch={setSearch}
-              />
-            }
-          />
+            <Route path="/register" element={<Register />} />
+            <Route
+              path="/"
+              element={
+                <Home
+                  filteredProducts={currentProducts}
+                  categories={categories}
+                  selectedCategory={selectedCategory}
+                  setSelectedCategory={handleCategoryChange}
+                  wishlist={wishlist}
+                  addToCart={addToCart}
+                  toggleWishlist={toggleWishlist}
+                  setSearch={handleSearchChange}
+                  currentPage={currentPage}
+                  totalPages={totalPages}
+                  setCurrentPage={setCurrentPage}
+                />
+              }
+            />
 
-          <Route
-            path="/cart"
-            element={
-              <Cart
-                cart={cart}
-                cartCount={cartCount}
-                cartTotal={cartTotal}
-                //setShowCart={() => navigate("/")}
-                increaseQuantity={increaseQuantity}
-                decreaseQuantity={decreaseQuantity}
-                removeFromCart={removeFromCart}
-                moveToWishlist={moveToWishlist}
-              />
-            }
-          />
+            <Route
+              path="/cart"
+              element={
+                <Cart
+                  cart={cart}
+                  cartCount={cartCount}
+                  cartTotal={cartTotal}
+                  //setShowCart={() => navigate("/")}
+                  increaseQuantity={increaseQuantity}
+                  decreaseQuantity={decreaseQuantity}
+                  removeFromCart={removeFromCart}
+                  moveToWishlist={moveToWishlist}
+                />
+              }
+            />
 
-          <Route
-            path="/wishlist"
-            element={
-              <Wishlist
-                wishlist={wishlist}
-                addToCart={addToCart}
-                toggleWishlist={toggleWishlist}
-              />
-            }
-          />
-          <Route path="/product/:id" element={<ProductDetails />} />
-          <Route path="/checkout" element={<Checkout />} />
-          <Route path="*" element={<h2>404 - Page Not Found</h2>} />
-          <Route path="/payment" element={<Payment />} />
-          <Route path="/order-success" element={<OrderSuccess />} />
-        </Routes>)}
+            <Route
+              path="/wishlist"
+              element={
+                <Wishlist
+                  wishlist={wishlist}
+                  addToCart={addToCart}
+                  toggleWishlist={toggleWishlist}
+                />
+              }
+            />
+            <Route path="/product/:id" element={<ProductDetails />} />
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="*" element={<h2>404 - Page Not Found</h2>} />
+            <Route path="/payment" element={<Payment />} />
+            <Route path="/order-success" element={<OrderSuccess />} />
+          </Routes>
+        )}
       </main>
 
       <Footer />

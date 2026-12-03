@@ -17,7 +17,7 @@ import (
 func GetAllProducts(c *gin.Context) {
     // Default pagination values
     page := 1
-    limit := 10
+    limit := 40
 
     // Read page parameter
     if value := c.Query("page"); value != "" {

@@ -20,4 +20,6 @@ type OrderItem struct {
 	ProductID uint    `json:"product_id" gorm:"not null"`
 	Quantity  int     `json:"quantity" gorm:"not null"`
 	Price     float64 `json:"price" gorm:"not null"`
+        Product Product `json:"product" gorm:"foreignKey:ProductID;references:ID"`
+
 }
