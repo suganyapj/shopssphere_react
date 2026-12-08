@@ -18,8 +18,8 @@ func main() {
 	config.ConnectDB()
 	services.InitRazorpay()
 	err := config.DB.AutoMigrate(&models.User{}, &models.Order{},
-		&models.OrderItem{}, &models.CartItem{}, &models.WishlistItem{}, &models.Product{}, &models.Payment{},    &models.WebhookEvent{},&models.Invoice{},
-)
+		&models.OrderItem{}, &models.CartItem{}, &models.WishlistItem{}, &models.Product{}, &models.Payment{}, &models.WebhookEvent{}, &models.Invoice{},
+	)
 
 	if err != nil {
 		log.Fatal("Database migration failed:", err)
@@ -100,13 +100,25 @@ func main() {
 	)
 
 	// Admin order status route
+	// Admin: Get all customer orders
+	r.GET(
+		"/api/admin/orders",
+		middleware.AuthMiddleware(),
+		middleware.RequireRole("admin"),
+		controllers.GetAllOrders,
+	)
 	r.PUT(
 		"/api/admin/orders/:id/status",
 		middleware.AuthMiddleware(),
 		middleware.RequireRole("admin"),
 		controllers.UpdateOrderStatus,
 	)
-
+	r.POST(
+		"/api/admin/orders/:id/collect-cod",
+		middleware.AuthMiddleware(),
+		middleware.RequireRole("admin"),
+		controllers.CollectCODPayment,
+	)
 	// Customer Cart Routes
 	r.POST(
 		"/api/cart",
@@ -153,14 +165,14 @@ func main() {
 		middleware.AuthMiddleware(),
 		controllers.VerifyPayment,
 	)
-  r.GET("/api/payments/:id", middleware.AuthMiddleware(), controllers.GetPaymentByOrderID)
-  // Razorpay Webhook (No JWT authentication)
-r.POST("/api/payments/webhook", controllers.RazorpayWebhook)
-r.GET("/api/invoices/:orderId", middleware.AuthMiddleware(), controllers.GetInvoice)
-r.GET(
-    "/api/invoices/:orderId/pdf",
-    middleware.AuthMiddleware(),
-    controllers.DownloadInvoicePDF,
-)
+	r.GET("/api/payments/:id", middleware.AuthMiddleware(), controllers.GetPaymentByOrderID)
+	// Razorpay Webhook (No JWT authentication)
+	r.POST("/api/payments/webhook", controllers.RazorpayWebhook)
+	r.GET("/api/invoices/:orderId", middleware.AuthMiddleware(), controllers.GetInvoice)
+	r.GET(
+		"/api/invoices/:orderId/pdf",
+		middleware.AuthMiddleware(),
+		controllers.DownloadInvoicePDF,
+	)
 	r.Run(":8080")
 }

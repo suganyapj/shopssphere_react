@@ -1,13 +1,12 @@
-
 package services
 
 import (
 	"errors"
 
+	"gorm.io/gorm"
 	"shopsphere_backend/config"
 	"shopsphere_backend/models"
-"shopsphere_backend/repositories"
-	"gorm.io/gorm"
+	"shopsphere_backend/repositories"
 )
 
 func CreateOrder(order *models.Order) error {
@@ -58,50 +57,51 @@ func CreateOrder(order *models.Order) error {
 	})
 }
 func SameOrderItems(existingItems []models.OrderItem, newItems []models.OrderItem) bool {
-    if len(existingItems) != len(newItems) {
-        return false
-    }
+	if len(existingItems) != len(newItems) {
+		return false
+	}
 
-    existingMap := make(map[uint]int)
+	existingMap := make(map[uint]int)
 
-    for _, item := range existingItems {
-        existingMap[item.ProductID] = item.Quantity
-    }
+	for _, item := range existingItems {
+		existingMap[item.ProductID] = item.Quantity
+	}
 
-    for _, item := range newItems {
-        if existingMap[item.ProductID] != item.Quantity {
-            return false
-        }
-    }
+	for _, item := range newItems {
+		if existingMap[item.ProductID] != item.Quantity {
+			return false
+		}
+	}
 
-    return true
+	return true
 }
 func GetOrCreateOrder(order *models.Order) error {
-    existingOrders, err := repositories.GetPendingOrdersByUserID(order.UserID)
+	existingOrders, err := repositories.GetPendingOrdersByUserID(order.UserID)
 
-    if err != nil {
-        return err
-    }
+	if err != nil {
+		return err
+	}
 
-    // Search all pending orders for matching cart items.
-    for _, existingOrder := range existingOrders {
-        if SameOrderItems(existingOrder.Items, order.Items) {
-            *order = existingOrder
+	// Search all pending orders for matching cart items.
+	for _, existingOrder := range existingOrders {
+		if SameOrderItems(existingOrder.Items, order.Items) {
+			*order = existingOrder
 
-            return nil
-        }
-    }
+			return nil
+		}
+	}
 
-    // No matching pending order found.
-    // Create a new order and deduct stock once.
-    return CreateOrder(order)
+	// No matching pending order found.
+	// Create a new order and deduct stock once.
+	return CreateOrder(order)
 }
-
 
 func GetOrdersByUserID(userID uint) ([]models.Order, error) {
 	return repositories.GetOrdersByUserID(userID)
 }
-
+func GetAllOrders() ([]models.Order, error) {
+	return repositories.GetAllOrders()
+}
 func GetOrderByID(orderID uint) (models.Order, error) {
 	return repositories.GetOrderByID(orderID)
 }

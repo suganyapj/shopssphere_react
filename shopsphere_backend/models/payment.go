@@ -1,4 +1,3 @@
-
 package models
 
 import "time"
@@ -12,7 +11,7 @@ type Payment struct {
 	Amount            float64   `json:"amount" gorm:"not null"`
 	Currency          string    `json:"currency" gorm:"not null;default:INR"`
 	Status            string    `json:"status" gorm:"not null;default:created"`
-	Method string `json:"method"`
+	Method            string    `json:"method"`
 	CreatedAt         time.Time `json:"created_at"`
 	UpdatedAt         time.Time `json:"updated_at"`
 }

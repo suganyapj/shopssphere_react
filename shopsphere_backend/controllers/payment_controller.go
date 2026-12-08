@@ -2,8 +2,8 @@ package controllers
 
 import (
 	"net/http"
-"strconv"
 	"shopsphere_backend/services"
+	"strconv"
 
 	"github.com/gin-gonic/gin"
 )
@@ -121,7 +121,7 @@ func VerifyPayment(c *gin.Context) {
 
 	err = services.UpdatePaymentStatus(
 		req.RazorpayOrderID,
-		req.RazorpayPaymentID,	method,
+		req.RazorpayPaymentID, method,
 		uint(userIDFloat),
 	)
 
@@ -132,13 +132,11 @@ func VerifyPayment(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusOK, gin.H{
-    "message":        "Payment signature verified successfully",
-    "payment_status": paymentStatus,
-    "payment_method": method,
-})
+		"message":        "Payment signature verified successfully",
+		"payment_status": paymentStatus,
+		"payment_method": method,
+	})
 }
-
-
 
 func GetPaymentByOrderID(c *gin.Context) {
 	orderID, err := strconv.ParseUint(c.Param("id"), 10, 32)
@@ -184,42 +182,42 @@ func GetPaymentByOrderID(c *gin.Context) {
 	})
 }
 func RazorpayWebhook(c *gin.Context) {
-    payload, err := c.GetRawData()
-    if err != nil {
-        c.JSON(http.StatusBadRequest, gin.H{
-            "error": "Unable to read webhook payload",
-        })
-        return
-    }
+	payload, err := c.GetRawData()
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": "Unable to read webhook payload",
+		})
+		return
+	}
 
-    signature := c.GetHeader("X-Razorpay-Signature")
+	signature := c.GetHeader("X-Razorpay-Signature")
 
-    if !services.VerifyRazorpayWebhook(payload, signature) {
-        c.JSON(http.StatusUnauthorized, gin.H{
-            "error": "Invalid webhook signature",
-        })
-        return
-    }
+	if !services.VerifyRazorpayWebhook(payload, signature) {
+		c.JSON(http.StatusUnauthorized, gin.H{
+			"error": "Invalid webhook signature",
+		})
+		return
+	}
 
-    eventID := c.GetHeader("X-Razorpay-Event-Id")
+	eventID := c.GetHeader("X-Razorpay-Event-Id")
 
-    event, err := services.ParseRazorpayWebhook(payload)
-    if err != nil {
-        c.JSON(http.StatusBadRequest, gin.H{
-            "error": "Invalid webhook payload",
-        })
-        return
-    }
+	event, err := services.ParseRazorpayWebhook(payload)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": "Invalid webhook payload",
+		})
+		return
+	}
 
-    err = services.ProcessRazorpayWebhook(eventID, event)
-    if err != nil {
-        c.JSON(http.StatusInternalServerError, gin.H{
-            "error": "Webhook processing failed",
-        })
-        return
-    }
+	err = services.ProcessRazorpayWebhook(eventID, event)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": "Webhook processing failed",
+		})
+		return
+	}
 
-    c.JSON(http.StatusOK, gin.H{
-        "message": "Webhook processed successfully",
-    })
+	c.JSON(http.StatusOK, gin.H{
+		"message": "Webhook processed successfully",
+	})
 }

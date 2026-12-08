@@ -19,8 +19,7 @@ const products = [
     rating: 4.3,
     image:
       "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
-    description:
-      "A comfortable and stylish t-shirt for everyday wear.",
+    description: "A comfortable and stylish t-shirt for everyday wear.",
   },
   {
     id: 6,
@@ -30,8 +29,7 @@ const products = [
     rating: 4.5,
     image:
       "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80",
-    description:
-      "A stylish and practical handbag for everyday use.",
+    description: "A stylish and practical handbag for everyday use.",
   },
   {
     id: 7,
@@ -41,8 +39,7 @@ const products = [
     rating: 4.4,
     image:
       "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80",
-    description:
-      "Comfortable and stylish slim fit jeans for everyday wear.",
+    description: "Comfortable and stylish slim fit jeans for everyday wear.",
   },
   {
     id: 8,
@@ -52,8 +49,7 @@ const products = [
     rating: 4.6,
     image:
       "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80",
-    description:
-      "A comfortable and stylish dress for everyday wear.",
+    description: "A comfortable and stylish dress for everyday wear.",
   },
   {
     id: 9,
@@ -63,8 +59,7 @@ const products = [
     rating: 4.5,
     image:
       "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80",
-    description:
-      "A classic analog wrist watch for everyday use.",
+    description: "A classic analog wrist watch for everyday use.",
   },
   {
     id: 10,
@@ -74,8 +69,7 @@ const products = [
     rating: 4.7,
     image:
       "https://images.unsplash.com/photo-1463100099107-aa0980c362e6?auto=format&fit=crop&w=800&q=80",
-    description:
-      "Comfortable and stylish running shoes for sports activities.",
+    description: "Comfortable and stylish running shoes for sports activities.",
   },
   {
     id: 11,
@@ -85,8 +79,7 @@ const products = [
     rating: 4.4,
     image:
       "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
-    description:
-      "A comfortable and stylish hoodie for everyday wear.",
+    description: "A comfortable and stylish hoodie for everyday wear.",
   },
   {
     id: 12,
@@ -96,8 +89,7 @@ const products = [
     rating: 4.3,
     image:
       "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80",
-    description:
-      "A stylish pair of sunglasses for everyday use.",
+    description: "A stylish pair of sunglasses for everyday use.",
   },
   {
     id: 13,
@@ -107,8 +99,7 @@ const products = [
     rating: 4.5,
     image:
       "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
-    description:
-      "A comfortable and stylish backpack for everyday use.",
+    description: "A comfortable and stylish backpack for everyday use.",
   },
 
   // ELECTRONICS
@@ -132,8 +123,7 @@ const products = [
     rating: 4.5,
     image:
       "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80",
-    description:
-      "A compact and powerful portable speaker for music on the go.",
+    description: "A compact and powerful portable speaker for music on the go.",
   },
   {
     id: 15,
@@ -143,8 +133,7 @@ const products = [
     rating: 4.4,
     image:
       "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80",
-    description:
-      "A sleek and feature-rich smartwatch for everyday use.",
+    description: "A sleek and feature-rich smartwatch for everyday use.",
   },
   {
     id: 16,
@@ -176,8 +165,7 @@ const products = [
     rating: 4.7,
     image:
       "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80",
-    description:
-      "A high-quality digital camera for capturing stunning photos.",
+    description: "A high-quality digital camera for capturing stunning photos.",
   },
   {
     id: 19,
@@ -187,8 +175,7 @@ const products = [
     rating: 4.6,
     image:
       "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
-    description:
-      "A powerful and feature-rich smartphone for everyday use.",
+    description: "A powerful and feature-rich smartphone for everyday use.",
   },
   {
     id: 20,
@@ -198,8 +185,7 @@ const products = [
     rating: 4.8,
     image:
       "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80",
-    description:
-      "A high-performance laptop for work and entertainment.",
+    description: "A high-performance laptop for work and entertainment.",
   },
   {
     id: 21,
@@ -209,8 +195,7 @@ const products = [
     rating: 4.4,
     image:
       "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800&q=80",
-    description:
-      "A versatile tablet for work and entertainment.",
+    description: "A versatile tablet for work and entertainment.",
   },
   {
     id: 22,
@@ -289,8 +274,7 @@ const products = [
     rating: 4.6,
     image:
       "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=800&q=80",
-    description:
-      "A sturdy and elegant wooden dining table for your home.",
+    description: "A sturdy and elegant wooden dining table for your home.",
   },
   {
     id: 28,
@@ -300,8 +284,7 @@ const products = [
     rating: 4.3,
     image:
       "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=800&q=80",
-    description:
-      "A beautiful ceramic coffee mug for your morning brew.",
+    description: "A beautiful ceramic coffee mug for your morning brew.",
   },
   {
     id: 29,
@@ -311,8 +294,7 @@ const products = [
     rating: 4.5,
     image:
       "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=800&q=80",
-    description:
-      "A vibrant indoor plant to bring life to your living space.", 
+    description: "A vibrant indoor plant to bring life to your living space.",
   },
   {
     id: 30,
@@ -358,8 +340,7 @@ const products = [
     rating: 4.5,
     image:
       "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80",
-    description:
-      "A lightweight and hydrating face moisturizer for daily use.",
+    description: "A lightweight and hydrating face moisturizer for daily use.",
   },
   {
     id: 33,
@@ -402,8 +383,7 @@ const products = [
     rating: 4.3,
     image:
       "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=800&q=80",
-    description:
-      "A soothing face toner to refresh and balance your skin.",
+    description: "A soothing face toner to refresh and balance your skin.",
   },
   {
     id: 37,
@@ -413,8 +393,7 @@ const products = [
     rating: 4.5,
     image:
       "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=800&q=80",
-    description:
-      "A vibrant collection of lipsticks to suit every occasion.",
+    description: "A vibrant collection of lipsticks to suit every occasion.",
   },
   {
     id: 38,
@@ -446,8 +425,7 @@ const products = [
     rating: 4.6,
     image:
       "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80",
-    description:
-      "A luxurious perfume for women to captivate and enchant.",
+    description: "A luxurious perfume for women to captivate and enchant.",
   },
 ];
 

@@ -15,68 +15,67 @@ var ErrEmailAlreadyExists = errors.New("email already exists")
 
 func RegisterUser(user *models.User) error {
 
-    // Check whether email already exists
-    existingUser, err := repositories.GetUserByEmail(user.Email)
+	// Check whether email already exists
+	existingUser, err := repositories.GetUserByEmail(user.Email)
 
-    if err == nil && existingUser.ID != 0 {
-        return ErrEmailAlreadyExists
-    }
+	if err == nil && existingUser.ID != 0 {
+		return ErrEmailAlreadyExists
+	}
 
-    // Hash the password
-    hashedPassword, err := bcrypt.GenerateFromPassword(
-        []byte(user.Password),
-        bcrypt.DefaultCost,
-    )
+	// Hash the password
+	hashedPassword, err := bcrypt.GenerateFromPassword(
+		[]byte(user.Password),
+		bcrypt.DefaultCost,
+	)
 
-    if err != nil {
-        return err
-    }
+	if err != nil {
+		return err
+	}
 
-    // Store hashed password
-    user.Password = string(hashedPassword)
+	// Store hashed password
+	user.Password = string(hashedPassword)
 
-    // Set default role
-    user.Role = "customer"
+	// Set default role
+	user.Role = "customer"
 
-    // Save user in database
-    return repositories.CreateUser(user)
+	// Save user in database
+	return repositories.CreateUser(user)
 }
 
 func LoginUser(email, password string) (string, error) {
-    // Find user by email
-    user, err := repositories.GetUserByEmail(email)
-    if err != nil {
-        return "", errors.New("invalid email or password")
-    }
+	// Find user by email
+	user, err := repositories.GetUserByEmail(email)
+	if err != nil {
+		return "", errors.New("invalid email or password")
+	}
 
-    // Verify password
-    err = bcrypt.CompareHashAndPassword(
-        []byte(user.Password),
-        []byte(password),
-    )
+	// Verify password
+	err = bcrypt.CompareHashAndPassword(
+		[]byte(user.Password),
+		[]byte(password),
+	)
 
-    if err != nil {
-        return "", errors.New("invalid email or password")
-    }
+	if err != nil {
+		return "", errors.New("invalid email or password")
+	}
 
-    // Create JWT claims
-    claims := jwt.MapClaims{
-        "user_id": user.ID,
-        "email":   user.Email,
-        "role":    user.Role,
-        "exp":     time.Now().Add(24 * time.Hour).Unix(),
-    }
+	// Create JWT claims
+	claims := jwt.MapClaims{
+		"user_id": user.ID,
+		"email":   user.Email,
+		"role":    user.Role,
+		"exp":     time.Now().Add(24 * time.Hour).Unix(),
+	}
 
-    // Generate JWT token
-    token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
+	// Generate JWT token
+	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
 
-    secret := os.Getenv("JWT_SECRET")
+	secret := os.Getenv("JWT_SECRET")
 
-    tokenString, err := token.SignedString([]byte(secret))
-    if err != nil {
-        return "", err
-    }
+	tokenString, err := token.SignedString([]byte(secret))
+	if err != nil {
+		return "", err
+	}
 
-    return tokenString, nil
+	return tokenString, nil
 }
-

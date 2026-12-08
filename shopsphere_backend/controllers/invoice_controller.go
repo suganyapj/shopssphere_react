@@ -1,11 +1,10 @@
-
 package controllers
 
 import (
+	"fmt"
 	"net/http"
-	"strconv"
-"fmt"
 	"shopsphere_backend/services"
+	"strconv"
 
 	"github.com/gin-gonic/gin"
 )
@@ -38,9 +37,13 @@ func GetInvoice(c *gin.Context) {
 	}
 
 	// Retrieve invoice
-	invoice, err := services.GetInvoiceByOrderID(
+	role := c.GetString("role")
+	isAdmin := role == "admin"
+
+	invoice, err := services.GetInvoiceByOrderIDWithRole(
 		uint(orderID),
 		uint(userIDFloat),
+		isAdmin,
 	)
 
 	if err != nil {
@@ -81,10 +84,11 @@ func DownloadInvoicePDF(c *gin.Context) {
 		})
 		return
 	}
-
+	role := c.GetString("role")
+	isAdmin := role == "admin"
 	pdfBytes, err := services.GenerateInvoicePDF(
 		uint(orderID),
-		uint(userIDFloat),
+		uint(userIDFloat), isAdmin,
 	)
 
 	if err != nil {

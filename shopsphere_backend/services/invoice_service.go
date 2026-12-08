@@ -2,7 +2,7 @@ package services
 
 import (
 	"fmt"
-"shopsphere_backend/config"
+	"shopsphere_backend/config"
 	"shopsphere_backend/models"
 
 	"gorm.io/gorm"
@@ -30,7 +30,7 @@ func CreateInvoice(tx *gorm.DB, order models.Order, payment models.Payment) erro
 	}
 
 	return tx.Clauses(clause.OnConflict{
-		Columns: []clause.Column{{Name: "order_id"}},
+		Columns:   []clause.Column{{Name: "order_id"}},
 		DoNothing: true,
 	}).Create(&invoice).Error
 }
@@ -45,3 +45,15 @@ func GetInvoiceByOrderID(orderID uint, userID uint) (models.Invoice, error) {
 	return invoice, err
 }
 
+func GetInvoiceByOrderIDWithRole(orderID uint, userID uint, isAdmin bool) (models.Invoice, error) {
+	var invoice models.Invoice
+
+	query := config.DB.Where("order_id = ?", orderID)
+
+	if !isAdmin {
+		query = query.Where("user_id = ?", userID)
+	}
+
+	err := query.First(&invoice).Error
+	return invoice, err
+}

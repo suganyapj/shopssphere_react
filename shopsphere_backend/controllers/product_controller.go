@@ -1,78 +1,75 @@
-
 package controllers
 
 import (
 	"net/http"
 	"strconv"
 
-	"shopsphere_backend/models"
-	"shopsphere_backend/services"
-"shopsphere_backend/repositories"
-	"github.com/gin-gonic/gin"
 	"errors"
-"gorm.io/gorm"
+	"github.com/gin-gonic/gin"
+	"gorm.io/gorm"
+	"shopsphere_backend/models"
+	"shopsphere_backend/repositories"
+	"shopsphere_backend/services"
 )
 
-
 func GetAllProducts(c *gin.Context) {
-    // Default pagination values
-    page := 1
-    limit := 40
+	// Default pagination values
+	page := 1
+	limit := 40
 
-    // Read page parameter
-    if value := c.Query("page"); value != "" {
-        parsedPage, err := strconv.Atoi(value)
-        if err != nil || parsedPage < 1 {
-            c.JSON(http.StatusBadRequest, gin.H{
-                "error": "Invalid page number",
-            })
-            return
-        }
-        page = parsedPage
-    }
+	// Read page parameter
+	if value := c.Query("page"); value != "" {
+		parsedPage, err := strconv.Atoi(value)
+		if err != nil || parsedPage < 1 {
+			c.JSON(http.StatusBadRequest, gin.H{
+				"error": "Invalid page number",
+			})
+			return
+		}
+		page = parsedPage
+	}
 
-    // Read limit parameter
-    if value := c.Query("limit"); value != "" {
-        parsedLimit, err := strconv.Atoi(value)
-        if err != nil || parsedLimit < 1 || parsedLimit > 100 {
-            c.JSON(http.StatusBadRequest, gin.H{
-                "error": "Limit must be between 1 and 100",
-            })
-            return
-        }
-        limit = parsedLimit
-    }
+	// Read limit parameter
+	if value := c.Query("limit"); value != "" {
+		parsedLimit, err := strconv.Atoi(value)
+		if err != nil || parsedLimit < 1 || parsedLimit > 100 {
+			c.JSON(http.StatusBadRequest, gin.H{
+				"error": "Limit must be between 1 and 100",
+			})
+			return
+		}
+		limit = parsedLimit
+	}
 
-    search := c.Query("search")
-    category := c.Query("category")
+	search := c.Query("search")
+	category := c.Query("category")
 
-    products, total, err := services.GetAllProducts(
-        page,
-        limit,
-        search,
-        category,
-    )
+	products, total, err := services.GetAllProducts(
+		page,
+		limit,
+		search,
+		category,
+	)
 
-    if err != nil {
-        c.JSON(http.StatusInternalServerError, gin.H{
-            "error": "Failed to fetch products",
-        })
-        return
-    }
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": "Failed to fetch products",
+		})
+		return
+	}
 
-    totalPages := (total + int64(limit) - 1) / int64(limit)
+	totalPages := (total + int64(limit) - 1) / int64(limit)
 
-    c.JSON(http.StatusOK, gin.H{
-        "products": products,
-        "pagination": gin.H{
-            "page":        page,
-            "limit":       limit,
-            "total":       total,
-            "total_pages": totalPages,
-        },
-    })
+	c.JSON(http.StatusOK, gin.H{
+		"products": products,
+		"pagination": gin.H{
+			"page":        page,
+			"limit":       limit,
+			"total":       total,
+			"total_pages": totalPages,
+		},
+	})
 }
-
 
 // GET /api/products/:id
 func GetProductByID(c *gin.Context) {
@@ -88,18 +85,18 @@ func GetProductByID(c *gin.Context) {
 	product, err := services.GetProductByID(id)
 
 	if err != nil {
-    if errors.Is(err, gorm.ErrRecordNotFound) {
-        c.JSON(http.StatusNotFound, gin.H{
-            "error": "Product not found",
-        })
-        return
-    }
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			c.JSON(http.StatusNotFound, gin.H{
+				"error": "Product not found",
+			})
+			return
+		}
 
-    c.JSON(http.StatusInternalServerError, gin.H{
-        "error": "Internal server error",
-    })
-    return
-}
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": "Internal server error",
+		})
+		return
+	}
 
 	c.JSON(http.StatusOK, gin.H{
 		"product": product,
@@ -112,26 +109,25 @@ func CreateProduct(c *gin.Context) {
 
 	if err := c.ShouldBindJSON(&product); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{
-			"error": "Product validation failed",
+			"error":   "Product validation failed",
 			"details": err.Error(),
 		})
 		return
 	}
-if err := services.CreateProduct(&product); err != nil {
+	if err := services.CreateProduct(&product); err != nil {
 
-    if errors.Is(err, repositories.ErrProductAlreadyExists) {
-        c.JSON(http.StatusConflict, gin.H{
-            "error": "Product ID already exists",
-        })
-        return
-    }
+		if errors.Is(err, repositories.ErrProductAlreadyExists) {
+			c.JSON(http.StatusConflict, gin.H{
+				"error": "Product ID already exists",
+			})
+			return
+		}
 
-    c.JSON(http.StatusInternalServerError, gin.H{
-        "error": "Failed to create product",
-    })
-    return
-}
-	
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": "Failed to create product",
+		})
+		return
+	}
 
 	c.JSON(http.StatusCreated, gin.H{
 		"message": "Product created successfully",

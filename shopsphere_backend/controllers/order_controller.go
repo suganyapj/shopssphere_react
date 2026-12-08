@@ -35,6 +35,9 @@ func CreateOrder(c *gin.Context) {
 			ProductID uint `json:"product_id" binding:"required"`
 			Quantity  int  `json:"quantity" binding:"required,gt=0"`
 		} `json:"items" binding:"required,min=1"`
+
+		Address       models.DeliveryAddress `json:"address" binding:"required"`
+		PaymentMethod string                 `json:"payment_method"`
 	}
 
 	if err := c.ShouldBindJSON(&request); err != nil {
@@ -43,13 +46,20 @@ func CreateOrder(c *gin.Context) {
 		})
 		return
 	}
+	if request.PaymentMethod != "online" && request.PaymentMethod != "cod" {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": "Invalid payment method",
+		})
+		return
+	}
 
 	order := models.Order{
 		UserID:        uint(userIDFloat),
 		Status:        "pending",
 		PaymentStatus: "unpaid",
+		PaymentMethod: request.PaymentMethod,
+		Address:       request.Address,
 	}
-
 	for _, item := range request.Items {
 		order.Items = append(order.Items, models.OrderItem{
 			ProductID: item.ProductID,
@@ -223,5 +233,21 @@ func UpdateOrderStatus(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{
 		"message": "Order status updated successfully",
+	})
+}
+
+// Get all orders for admin
+func GetAllOrders(c *gin.Context) {
+	orders, err := services.GetAllOrders()
+
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": "Failed to fetch orders",
+		})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"orders": orders,
 	})
 }

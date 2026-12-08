@@ -24,11 +24,61 @@ function Payment() {
       navigate("/cart");
       return;
     }
+if (paymentMethod === "cod") {
+  try {
+    setLoading(true);
 
-    if (paymentMethod === "cod") {
-      alert("Cash on Delivery will be integrated separately.");
-      return;
-    }
+    const orderResponse = await api.post("/orders", {
+              payment_method: "cod",
+
+      items: cart.map((item) => ({
+        
+        product_id: Number(item.id),
+        quantity: Number(item.quantity),
+      })),
+      address: {
+        fullName: address.fullName,
+        phone: address.phone,
+        house: address.house,
+        street: address.street,
+        city: address.city,
+        state: address.state,
+        pinCode: address.pinCode,
+        
+      },
+    });
+
+    const shopOrder = orderResponse.data.order;
+
+    const order = {
+      orderId: shopOrder.id,
+      items: shopOrder.items,
+      totalItems: cartCount,
+      totalAmount: shopOrder.total_amount,
+      address,
+      paymentMethod: "cod",
+      orderDate: new Date().toLocaleString("en-IN"),
+    };
+
+    clearCart();
+
+    navigate("/order-success", {
+      state: { order },
+    });
+  } catch (error) {
+    console.error("COD order failed:", error);
+
+    alert(
+      error.response?.data?.error ||
+        "Unable to place COD order. Please try again.",
+    );
+  } finally {
+    setLoading(false);
+  }
+
+  return;
+}
+    
 
     if (!window.Razorpay) {
       alert("Razorpay Checkout could not be loaded. Please refresh the page.");
@@ -82,12 +132,23 @@ function Payment() {
 
       // Create a new order only when no reusable order exists
       if (!shopOrder) {
-        const orderResponse = await api.post("/orders", {
-          items: cart.map((item) => ({
-            product_id: Number(item.id),
-            quantity: Number(item.quantity),
-          })),
-        });
+  
+const orderResponse = await api.post("/orders", {
+  payment_method: "online",
+  items: cart.map((item) => ({
+    product_id: Number(item.id),
+    quantity: Number(item.quantity),
+  })),
+  address: {
+    fullName: address.fullName,
+    phone: address.phone,
+    house: address.house,
+    street: address.street,
+    city: address.city,
+    state: address.state,
+    pinCode: address.pinCode,
+  },
+});
 
         shopOrder = orderResponse.data.order;
         console.log("Created ShopSphere order:", shopOrder.id);
