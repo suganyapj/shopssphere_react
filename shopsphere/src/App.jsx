@@ -13,6 +13,8 @@ import ProductDetails from "./pages/ProductDetails";
 import Checkout from "./pages/Checkout";
 import Payment from "./pages/Payment";
 import OrderSuccess from "./pages/OrderSuccess";
+import OrderHistory from "./pages/OrderHistory";
+import AdminOrders from "./pages/AdminOrders";
 function App() {
   const {
     cart,
@@ -156,6 +158,8 @@ function handleCategoryChange(category) {
             <Route path="*" element={<h2>404 - Page Not Found</h2>} />
             <Route path="/payment" element={<Payment />} />
             <Route path="/order-success" element={<OrderSuccess />} />
+            <Route path="/orders" element={<OrderHistory />} />
+          <Route path="/admin" element={<AdminOrders />} />
           </Routes>
         )}
       </main>
@@ -166,3 +170,4 @@ function handleCategoryChange(category) {
 }
 
 export default App;
+

@@ -32,6 +32,7 @@ import UseIdDemo from "./components/UseIdDemo";
 import Login from "./components/Login";
 import FormValidationDemo from "./components/FormValidationDemo";
 import Dashboard from "./components/Dashboard";
+import OrderHistory from "./pages/OrderHistory";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { AuthProvider } from "./AuthContext";
 const LazyLoadingDemo = lazy(() => import("./components/LazyLoadingDemo"));
@@ -95,6 +96,7 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            <Route path="/orders" element={<OrderHistory />} />
 
             <Route
               path="/lazyloading"

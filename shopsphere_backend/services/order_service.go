@@ -109,3 +109,6 @@ func GetOrderByID(orderID uint) (models.Order, error) {
 func UpdateOrderStatus(orderID uint, status string) error {
 	return repositories.UpdateOrderStatus(orderID, status)
 }
+func CancelOrderByUserID(userID uint, orderID uint) error {
+    return repositories.CancelOrderByUserID(userID, orderID)
+}

@@ -1,15 +1,15 @@
-import api from "../services/api.js";
 import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import { useState } from "react";
 
 function Login() {
   const navigate = useNavigate();
-
+const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
 
- async function handleLogin(e) {
+async function handleLogin(e) {
   e.preventDefault();
 
   const newErrors = {};
@@ -30,17 +30,16 @@ function Login() {
   }
 
   try {
-    const response = await api.post("/login", {
-      email,
-      password,
-    });
-
-    localStorage.setItem("token", response.data.token);
+    await login(email, password);
 
     alert("Login successful!");
     navigate("/");
   } catch (error) {
-    alert(error.response?.data?.error || "Login failed. Please try again.");
+    alert(
+      error.response?.data?.error ||
+      error.message ||
+      "Login failed. Please try again."
+    );
   }
 }
 

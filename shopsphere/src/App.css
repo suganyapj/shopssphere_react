@@ -1578,3 +1578,109 @@ button {
   font-weight: 600;
   color: var(--text-color);
 }
+
+
+.orders-btn {
+  padding: 12px 18px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  color: #222;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.orders-btn:hover {
+  background: #f2f2f2;
+}
+
+/* =========================
+   DARK MODE: ORDER HISTORY
+========================= */
+
+.app[data-theme="dark"] .order-card {
+  background: #1e1e1e;
+  color: #f1f1f1;
+  border-color: #383838;
+}
+
+.app[data-theme="dark"] .order-card-header {
+  background: #292929;
+  border-color: #444;
+}
+
+.app[data-theme="dark"] .order-card-header h3,
+.app[data-theme="dark"] .order-card-header p,
+.app[data-theme="dark"] .order-history h2,
+.app[data-theme="dark"] .order-tracking h4,
+.app[data-theme="dark"] .product-info h4,
+.app[data-theme="dark"] .item-total,
+.app[data-theme="dark"] .order-total h3,
+.app[data-theme="dark"] .payment-info p {
+  color: #f1f1f1;
+}
+
+.app[data-theme="dark"] .order-label,
+.app[data-theme="dark"] .product-info p,
+.app[data-theme="dark"] .order-total span,
+.app[data-theme="dark"] .orders-heading p {
+  color: #bdbdbd;
+}
+
+.app[data-theme="dark"] .order-card-footer {
+  background: #292929;
+  border-color: #444;
+}
+
+.app[data-theme="dark"] .order-products,
+.app[data-theme="dark"] .order-product,
+.app[data-theme="dark"] .order-tracking {
+  border-color: #383838;
+}
+
+.app[data-theme="dark"] .order-count {
+  background: #333;
+  color: #f1f1f1;
+}
+
+.app[data-theme="dark"] .tracking-step {
+  color: #aaa;
+}
+
+.app[data-theme="dark"] .tracking-step.completed {
+  color: #4ade80;
+}
+
+/* Keep badge text readable */
+.app[data-theme="dark"] .status-badge.pending {
+  background: #493817;
+  color: #ffd166;
+}
+
+.app[data-theme="dark"] .status-badge.confirmed,
+.app[data-theme="dark"] .status-badge.shipped {
+  background: #183653;
+  color: #93c5fd;
+}
+
+.app[data-theme="dark"] .status-badge.delivered,
+.app[data-theme="dark"] .payment-badge.paid {
+  background: #17452c;
+  color: #86efac;
+}
+
+.app[data-theme="dark"] .status-badge.cancelled {
+  background: #4b2020;
+  color: #fca5a5;
+}
+
+.app[data-theme="dark"] .payment-badge.unpaid {
+  background: #493817;
+  color: #ffd166;
+}
+
+.app[data-theme="dark"] .invoice-download-btn {
+  background: #95633f;
+  color: white;
+}

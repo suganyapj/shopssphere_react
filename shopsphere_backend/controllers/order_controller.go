@@ -251,3 +251,73 @@ func GetAllOrders(c *gin.Context) {
 		"orders": orders,
 	})
 }
+
+func CancelMyOrder(c *gin.Context) {
+	// 1. Get logged-in customer ID from JWT middleware.
+	userIDValue, exists := c.Get("user_id")
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{
+			"error": "User authentication required",
+		})
+		return
+	}
+
+	userIDFloat, ok := userIDValue.(float64)
+	if !ok {
+		c.JSON(http.StatusUnauthorized, gin.H{
+			"error": "Invalid user information",
+		})
+		return
+	}
+
+	userID := uint(userIDFloat)
+
+	// 2. Validate order ID from URL.
+	id, err := strconv.ParseUint(c.Param("id"), 10, 32)
+	if err != nil || id == 0 {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": "Invalid order ID",
+		})
+		return
+	}
+
+	// 3. Call service layer.
+	err = services.CancelOrderByUserID(userID, uint(id))
+
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			c.JSON(http.StatusNotFound, gin.H{
+				"error": "Order not found",
+			})
+			return
+		}
+
+		switch err.Error() {
+		case "you cannot cancel this order":
+			c.JSON(http.StatusForbidden, gin.H{
+				"error": err.Error(),
+			})
+			return
+
+		case "only pending or confirmed orders can be cancelled",
+			"paid online orders require refund processing before cancellation":
+			c.JSON(http.StatusConflict, gin.H{
+				"error": err.Error(),
+			})
+			return
+		}
+
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": "Failed to cancel order",
+		})
+		return
+	}
+
+	// 4. Return success response.
+	c.JSON(http.StatusOK, gin.H{
+		"message":  "Order cancelled successfully",
+		"order_id": uint(id),
+		"status":   "cancelled",
+	})
+}
+

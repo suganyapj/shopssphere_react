@@ -15,20 +15,26 @@ function OrderSuccess() {
 
   const [downloading, setDownloading] = useState(false);
 
-  useEffect(() => {
-    if (!order?.orderId) return;
+useEffect(() => {
+  if (!order?.orderId) return;
 
-    async function fetchPaymentMethod() {
-      try {
-        const response = await api.get(`/payments/${order.orderId}`);
-        setActualPaymentMethod(response.data.method);
-      } catch (error) {
-        console.error("Unable to fetch payment method:", error);
-      }
+  // COD orders don't need a Razorpay API request.
+  if (order.paymentMethod?.toLowerCase() === "cod") {
+    return;
+  }
+
+  async function fetchPaymentMethod() {
+    try {
+      const response = await api.get(`/payments/${order.orderId}`);
+      setActualPaymentMethod(response.data.method);
+    } catch (error) {
+      console.error("Unable to fetch payment method:", error);
     }
+  }
 
-    fetchPaymentMethod();
-  }, [order?.orderId]);
+  fetchPaymentMethod();
+}, [order?.orderId, order?.paymentMethod]);
+
 
   async function handleDownloadInvoice() {
     try {

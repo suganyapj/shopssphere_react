@@ -174,5 +174,10 @@ func main() {
 		middleware.AuthMiddleware(),
 		controllers.DownloadInvoicePDF,
 	)
+	r.PUT(
+    "/api/orders/:id/cancel",
+    middleware.AuthMiddleware(),
+    controllers.CancelMyOrder,
+)
 	r.Run(":8080")
 }

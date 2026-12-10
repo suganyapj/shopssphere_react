@@ -18,7 +18,7 @@ func GetOrdersByUserID(userID uint) ([]models.Order, error) {
 	var orders []models.Order
 
 	result := config.DB.
-		Preload("Items").
+		Preload("Items.Product").
 		Where("user_id = ?", userID).
 		Order("created_at DESC").
 		Find(&orders)
@@ -56,7 +56,7 @@ func GetAllOrders() ([]models.Order, error) {
 	var orders []models.Order
 
 	result := config.DB.
-		Preload("Items").
+		Preload("Items.Product").
 		Order("created_at DESC").
 		Find(&orders)
 
@@ -127,5 +127,57 @@ func UpdateOrderStatus(orderID uint, status string) error {
 
 		// Update status after successful validation and stock restoration.
 		return tx.Model(&order).Update("status", status).Error
+	})
+}
+
+func CancelOrderByUserID(userID uint, orderID uint) error {
+	return config.DB.Transaction(func(tx *gorm.DB) error {
+
+		var order models.Order
+
+		// Lock the order row to prevent concurrent updates.
+		result := tx.Clauses(clause.Locking{Strength: "UPDATE"}).
+			Preload("Items").
+			First(&order, orderID)
+
+		if result.Error != nil {
+			return result.Error
+		}
+
+		// Verify that this order belongs to the logged-in customer.
+		if order.UserID != userID {
+			return errors.New("you cannot cancel this order")
+		}
+
+		// Allow cancellation only before shipping.
+		if order.Status != "pending" && order.Status != "confirmed" {
+			return errors.New("only pending or confirmed orders can be cancelled")
+		}
+
+		// Do not claim that a paid online order has been refunded.
+		if order.PaymentMethod == "online" && order.PaymentStatus == "paid" {
+			return errors.New("paid online orders require refund processing before cancellation")
+		}
+
+		// Restore product stock.
+		for _, item := range order.Items {
+			result := tx.Model(&models.Product{}).
+				Where("id = ?", item.ProductID).
+				UpdateColumn(
+					"stock",
+					gorm.Expr("stock + ?", item.Quantity),
+				)
+
+			if result.Error != nil {
+				return result.Error
+			}
+
+			if result.RowsAffected == 0 {
+				return errors.New("product not found while restoring stock")
+			}
+		}
+
+		// Update order status.
+		return tx.Model(&order).Update("status", "cancelled").Error
 	})
 }
