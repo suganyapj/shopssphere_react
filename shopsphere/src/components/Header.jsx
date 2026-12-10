@@ -1,7 +1,7 @@
-
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-
+import shopLogo from "../assets/shopsphere-logo.png";
+import "./Header.css";
 function Header({
   search,
   setSearch,
@@ -30,9 +30,9 @@ function Header({
 
   return (
     <header className="navbar">
-      <h2 className="logo" onClick={goHome}>
-        ShopSphere<span>.</span>
-      </h2>
+      <div className="logo" onClick={goHome}>
+        <img src={shopLogo} alt="ShopSphere Logo" />
+      </div>
 
       <input
         className="search"
@@ -47,36 +47,24 @@ function Header({
 
       {!isAuthenticated ? (
         <>
-          <button
-            className="login-btn"
-            onClick={() => navigate("/login")}
-          >
+          <button className="login-btn" onClick={() => navigate("/login")}>
             Login
           </button>
 
-          <button
-            className="signup-btn"
-            onClick={() => navigate("/register")}
-          >
+          <button className="signup-btn" onClick={() => navigate("/register")}>
             Sign Up
           </button>
         </>
       ) : (
         <>
           {isCustomer && (
-            <button
-              className="orders-btn"
-              onClick={() => navigate("/orders")}
-            >
+            <button className="orders-btn" onClick={() => navigate("/orders")}>
               📦 My Orders
             </button>
           )}
 
           {isAdmin && (
-            <button
-              className="orders-btn"
-              onClick={() => navigate("/admin")}
-            >
+            <button className="orders-btn" onClick={() => navigate("/admin")}>
               ⚙️ Admin Dashboard
             </button>
           )}
@@ -100,10 +88,7 @@ function Header({
             ❤️ Wishlist ({wishlistCount})
           </button>
 
-          <button
-            className="cart-btn"
-            onClick={() => navigate("/cart")}
-          >
+          <button className="cart-btn" onClick={() => navigate("/cart")}>
             🛒 Cart ({cartCount})
           </button>
         </>

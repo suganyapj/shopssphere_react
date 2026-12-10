@@ -1,8 +1,10 @@
+
 package services
 
 import (
 	"bytes"
 	"fmt"
+	"os"
 
 	"shopsphere_backend/config"
 	"shopsphere_backend/models"
@@ -30,6 +32,7 @@ func GenerateInvoicePDF(orderID uint, userID uint, isAdmin bool) ([]byte, error)
 	orderQuery := config.DB.
 		Preload("Items.Product").
 		Where("id = ?", orderID)
+
 	if !isAdmin {
 		orderQuery = orderQuery.Where("user_id = ?", userID)
 	}
@@ -44,11 +47,28 @@ func GenerateInvoicePDF(orderID uint, userID uint, isAdmin bool) ([]byte, error)
 	if err := config.DB.First(&user, order.UserID).Error; err != nil {
 		return nil, err
 	}
+
 	// 4. Create PDF
 	pdf := fpdf.New("P", "mm", "A4", "")
+	pdf.SetMargins(15, 15, 15)
 	pdf.AddPage()
 
-	pdf.SetMargins(15, 15, 15)
+	// Add logo if the image exists
+	logoPath := "assets/shopsphere-logo.png"
+
+	if _, err := os.Stat(logoPath); err == nil {
+		pdf.ImageOptions(
+			logoPath,
+			150, 15, 35, 0,
+			false,
+			fpdf.ImageOptions{
+				ImageType: "PNG",
+				ReadDpi:   true,
+			},
+			0,
+			"",
+		)
+	}
 
 	// Shop heading
 	pdf.SetFont("Arial", "B", 22)

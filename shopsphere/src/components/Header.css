@@ -1,0 +1,14 @@
+.logo {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.logo img {
+  width: 170px;
+  height: 55px;
+  object-fit: contain;
+}/* Improve logo visibility in dark mode */
+.app[data-theme="dark"] .logo img {
+  filter: brightness(0) invert(1);
+}
