@@ -3,7 +3,8 @@ package controllers
 import (
 	"net/http"
 	"strconv"
-
+"errors"
+"gorm.io/gorm"
 	"shopsphere_backend/services"
 
 	"github.com/gin-gonic/gin"
@@ -99,11 +100,22 @@ func UpdateCartItem(c *gin.Context) {
 	}
 
 	if err := services.UpdateCartQuantity(userID, uint(itemID), request.Quantity); err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update cart"})
-		return
-	}
 
-	c.JSON(http.StatusOK, gin.H{"message": "Cart updated successfully"})
+    if errors.Is(err, gorm.ErrRecordNotFound) {
+        c.JSON(http.StatusNotFound, gin.H{"error": "Cart item not found"})
+        return
+    }
+
+     if errors.Is(err, errors.New("quantity must be greater than zero")) {
+        c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid quantity"})
+        return
+     }
+
+    c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update cart"})
+    return
+}
+
+	 c.JSON(http.StatusOK, gin.H{"message": "Cart updated successfully"})
 }
 
 // Remove item from cart

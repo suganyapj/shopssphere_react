@@ -8,7 +8,7 @@ type Product struct {
 	Rating      float64 `json:"rating" binding:"gte=0,lte=5"`
 	Image       string  `json:"image" binding:"required"`
 	Description string  `json:"description" binding:"required"`
-	Stock       int     `json:"stock" gorm:"not null;default:0"`
+	Stock       int     `json:"stock" binding:"gte=0" gorm:"not null;default:0"`
 }
 
 type ProductUpdate struct {
@@ -18,4 +18,5 @@ type ProductUpdate struct {
 	Rating      *float64 `json:"rating" binding:"omitempty,gte=0,lte=5"`
 	Image       *string  `json:"image" binding:"omitempty,min=1"`
 	Description *string  `json:"description" binding:"omitempty,min=1"`
+	Stock *int `json:"stock" binding:"omitempty,gte=0"`
 }

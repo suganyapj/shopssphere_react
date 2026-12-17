@@ -3,6 +3,7 @@ package services
 import (
 	"shopsphere_backend/models"
 	"shopsphere_backend/repositories"
+	
 )
 
 func GetAllProducts(page, limit int, search, category string) ([]models.Product, int64, error) {
@@ -28,14 +29,17 @@ func GetProductByID(id int) (models.Product, error) {
 
 	return product, nil
 }
+// func CreateProduct(product *models.Product) error {
+// 	err := repositories.CreateProducts([]models.Product{*product})
+
+// 	if err != nil {
+// 		return err
+// 	}
+
+// 	return nil
+// }
 func CreateProduct(product *models.Product) error {
-	err := repositories.CreateProducts([]models.Product{*product})
-
-	if err != nil {
-		return err
-	}
-
-	return nil
+    return repositories.CreateProduct(product)
 }
 func UpdateProduct(id int, product *models.ProductUpdate) error {
 	err := repositories.UpdateProduct(id, product)

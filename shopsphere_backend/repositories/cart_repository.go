@@ -1,6 +1,8 @@
 package repositories
 
 import (
+	
+	"gorm.io/gorm"
 	"shopsphere_backend/config"
 	"shopsphere_backend/models"
 )
@@ -20,15 +22,21 @@ func GetCartByUserID(userID uint) ([]models.CartItem, error) {
 
 	return cartItems, result.Error
 }
-
 func UpdateCartItemQuantity(userID uint, itemID uint, quantity int) error {
 	result := config.DB.Model(&models.CartItem{}).
 		Where("id = ? AND user_id = ?", itemID, userID).
 		Update("quantity", quantity)
 
-	return result.Error
-}
+	if result.Error != nil {
+		return result.Error
+	}
 
+	if result.RowsAffected == 0 {
+		return gorm.ErrRecordNotFound
+	}
+
+	return nil
+}
 func RemoveFromCart(userID uint, itemID uint) error {
 	result := config.DB.
 		Where("id = ? AND user_id = ?", itemID, userID).

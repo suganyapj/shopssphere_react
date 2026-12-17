@@ -2,7 +2,6 @@ import CartItem from "./CartItem";
 import CartSummary from "./CartSummary";
 import { useNavigate } from "react-router-dom";
 function Cart({
-
   cart,
   cartCount,
   cartTotal,
@@ -11,8 +10,7 @@ function Cart({
   decreaseQuantity,
   removeFromCart,
   moveToWishlist,
-})
- {
+}) {
   const navigate = useNavigate();
 
   return (
@@ -23,11 +21,7 @@ function Cart({
           <h2>Your Shopping Cart</h2>
         </div>
 
-        <button
-          className="continue-btn"
-           onClick={() => navigate("/")}
-        >
-           
+        <button className="continue-btn" onClick={() => navigate("/")}>
           Continue Shopping
         </button>
       </div>
@@ -38,10 +32,7 @@ function Cart({
           <h3>Your cart is empty</h3>
           <p>Looks like you haven't added anything yet.</p>
 
-          <button
-            className="shop-btn"
-            onClick={() => setShowCart(false)}
-          >
+          <button className="shop-btn" onClick={() => navigate("/")}>
             Start Shopping
           </button>
         </div>
@@ -60,10 +51,7 @@ function Cart({
             ))}
           </div>
 
-          <CartSummary
-            cartCount={cartCount}
-            cartTotal={cartTotal}
-          />
+          <CartSummary cartCount={cartCount} cartTotal={cartTotal} />
         </>
       )}
     </section>

@@ -1,6 +1,7 @@
 
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import api from "../services/api";
 
 function Register() {
   const navigate = useNavigate();
@@ -10,25 +11,26 @@ function Register() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [errors, setErrors] = useState({});
+  const [serverError, setServerError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  function handleRegister(e) {
+  async function handleRegister(e) {
     e.preventDefault();
 
     const newErrors = {};
+    setServerError("");
 
-    // Email validation
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!emailPattern.test(email)) {
+    if (!emailPattern.test(email.trim())) {
       newErrors.email = "Please enter a valid email address.";
     }
 
-    // Password validation
     if (password.length < 6) {
-      newErrors.password = "Password must contain at least 6 characters.";
+      newErrors.password =
+        "Password must contain at least 6 characters.";
     }
 
-    // Confirm password validation
     if (password !== confirmPassword) {
       newErrors.confirmPassword = "Passwords do not match.";
     }
@@ -39,7 +41,30 @@ function Register() {
       return;
     }
 
-    alert("Registration will be connected to Go backend later.");
+    try {
+      setLoading(true);
+
+      const response = await api.post("/register", {
+        name: name.trim(),
+        email: email.trim(),
+        password: password,
+      });
+
+      alert(
+        response.data.message || "Registration successful!"
+      );
+
+      navigate("/login");
+
+    } catch (error) {
+      setServerError(
+        error.response?.data?.error ||
+        error.response?.data?.message ||
+        "Registration failed. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -60,13 +85,16 @@ function Register() {
 
           <label>Email Address</label>
           <input
-            type="text"
+            type="email"
             placeholder="Enter your email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
-          {errors.email && <p className="auth-error">{errors.email}</p>}
+
+          {errors.email && (
+            <p className="auth-error">{errors.email}</p>
+          )}
 
           <label>Password</label>
           <input
@@ -76,6 +104,7 @@ function Register() {
             onChange={(e) => setPassword(e.target.value)}
             required
           />
+
           {errors.password && (
             <p className="auth-error">{errors.password}</p>
           )}
@@ -88,12 +117,23 @@ function Register() {
             onChange={(e) => setConfirmPassword(e.target.value)}
             required
           />
+
           {errors.confirmPassword && (
-            <p className="auth-error">{errors.confirmPassword}</p>
+            <p className="auth-error">
+              {errors.confirmPassword}
+            </p>
           )}
 
-          <button type="submit" className="auth-btn">
-            Register
+          {serverError && (
+            <p className="auth-error">{serverError}</p>
+          )}
+
+          <button
+            type="submit"
+            className="auth-btn"
+            disabled={loading}
+          >
+            {loading ? "Registering..." : "Register"}
           </button>
         </form>
 

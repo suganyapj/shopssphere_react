@@ -46,6 +46,19 @@ func CreateOrder(c *gin.Context) {
 		})
 		return
 	}
+	// Reject duplicate product IDs in an order.
+seenProducts := make(map[uint]bool)
+
+for _, item := range request.Items {
+    if seenProducts[item.ProductID] {
+        c.JSON(http.StatusBadRequest, gin.H{
+            "error": "Duplicate product IDs are not allowed",
+        })
+        return
+    }
+
+    seenProducts[item.ProductID] = true
+}
 	if request.PaymentMethod != "online" && request.PaymentMethod != "cod" {
 		c.JSON(http.StatusBadRequest, gin.H{
 			"error": "Invalid payment method",
@@ -217,7 +230,8 @@ func UpdateOrderStatus(c *gin.Context) {
 			err.Error() == "shipped order can only be delivered" ||
 			err.Error() == "delivered order cannot be updated" ||
 			err.Error() == "cancelled order cannot be updated" ||
-			err.Error() == "invalid current order status" {
+			err.Error() == "invalid current order status"||
+			  err.Error() == "paid orders require refund processing before cancellation" { 
 
 			c.JSON(http.StatusConflict, gin.H{
 				"error": err.Error(),

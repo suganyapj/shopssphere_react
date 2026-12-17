@@ -17,6 +17,13 @@ import (
 	"gorm.io/gorm/clause"
 )
 
+var (
+    ErrOrderNotFound       = errors.New("order not found")
+    ErrOrderNotEligible    = errors.New("order is not eligible for payment")
+    ErrInvalidOrderAmount  = errors.New("invalid order amount")
+    ErrPaymentAlreadyDone  = errors.New("payment already completed")
+    ErrInvalidPaymentState = errors.New("invalid payment status")
+)
 var RazorpayClient *razorpay.Client
 
 func InitRazorpay() {
@@ -42,9 +49,13 @@ func CreateRazorpayOrder(shopOrderID uint, userID uint) (map[string]interface{},
 		Where("id = ? AND user_id = ?", shopOrderID, userID).
 		First(&order).Error
 
-	if err != nil {
-		return nil, errors.New("order not found")
-	}
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+    return nil, ErrOrderNotFound
+}
+
+if err != nil {
+    return nil, err
+}
 
 	if order.Status != "pending" ||
 		(order.PaymentStatus != "unpaid" && order.PaymentStatus != "failed") {

@@ -1684,3 +1684,18 @@ button {
   background: #95633f;
   color: white;
 }
+.forgot-password-link {
+  text-align: right;
+  margin: 8px 0 15px;
+}
+
+.forgot-password-link a {
+  color: #6c3bd1;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.forgot-password-link a:hover {
+  text-decoration: underline;
+}

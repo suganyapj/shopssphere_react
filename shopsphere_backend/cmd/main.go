@@ -9,16 +9,20 @@ import (
 	models "shopsphere_backend/models"
 	"shopsphere_backend/seed"
 	"shopsphere_backend/services"
-
+	"github.com/joho/godotenv"
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 )
 
 func main() {
+	godotenv.Load()
+	if err := godotenv.Load(); err != nil {
+    log.Println("Warning: .env file not found")
+}
 	config.ConnectDB()
 	services.InitRazorpay()
 	err := config.DB.AutoMigrate(&models.User{}, &models.Order{},
-		&models.OrderItem{}, &models.CartItem{}, &models.WishlistItem{}, &models.Product{}, &models.Payment{}, &models.WebhookEvent{}, &models.Invoice{},
+		&models.OrderItem{}, &models.CartItem{}, &models.WishlistItem{}, &models.Product{}, &models.Payment{}, &models.WebhookEvent{}, &models.Invoice{},    &models.PasswordResetToken{},
 	)
 
 	if err != nil {
@@ -54,7 +58,9 @@ func main() {
 	r.PUT("/api/products/:id", controllers.UpdateProduct)
 	r.DELETE("/api/products/:id", controllers.DeleteProduct)
 	r.POST("/api/register", controllers.RegisterUser)
+	r.POST("/api/reset-password", controllers.ResetPassword)
 	r.POST("/api/login", controllers.LoginUser)
+	r.POST("/api/forgot-password", controllers.ForgotPassword)
 	r.GET("/api/profile", middleware.AuthMiddleware(), func(c *gin.Context) {
 		userID, _ := c.Get("user_id")
 		email, _ := c.Get("email")

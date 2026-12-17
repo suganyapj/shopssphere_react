@@ -12,3 +12,8 @@
 .app[data-theme="dark"] .logo img {
   filter: brightness(0) invert(1);
 }
+.welcome-user {
+  font-weight: 600;
+  color: var(--text-color);
+  white-space: nowrap;
+}

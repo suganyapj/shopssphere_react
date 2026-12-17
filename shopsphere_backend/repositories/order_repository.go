@@ -30,7 +30,7 @@ func GetOrderByID(orderID uint) (models.Order, error) {
 	var order models.Order
 
 	result := config.DB.
-		Preload("Items").
+		Preload("Items.Product").
 		First(&order, orderID)
 
 	return order, result.Error
@@ -106,24 +106,30 @@ func UpdateOrderStatus(orderID uint, status string) error {
 		}
 
 		// Restore stock when an eligible order is cancelled.
-		if status == "cancelled" {
-			for _, item := range order.Items {
-				result := tx.Model(&models.Product{}).
-					Where("id = ?", item.ProductID).
-					UpdateColumn(
-						"stock",
-						gorm.Expr("stock + ?", item.Quantity),
-					)
+if status == "cancelled" {
 
-				if result.Error != nil {
-					return result.Error
-				}
+    // Prevent cancellation of paid orders without refund processing.
+    if order.PaymentStatus == "paid" {
+        return errors.New("paid orders require refund processing before cancellation")
+    }
 
-				if result.RowsAffected == 0 {
-					return errors.New("product not found while restoring stock")
-				}
-			}
-		}
+    for _, item := range order.Items {
+        result := tx.Model(&models.Product{}).
+            Where("id = ?", item.ProductID).
+            UpdateColumn(
+                "stock",
+                gorm.Expr("stock + ?", item.Quantity),
+            )
+
+        if result.Error != nil {
+            return result.Error
+        }
+
+        if result.RowsAffected == 0 {
+            return errors.New("product not found while restoring stock")
+        }
+    }
+}
 
 		// Update status after successful validation and stock restoration.
 		return tx.Model(&order).Update("status", status).Error

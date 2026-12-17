@@ -76,24 +76,28 @@ func SameOrderItems(existingItems []models.OrderItem, newItems []models.OrderIte
 	return true
 }
 func GetOrCreateOrder(order *models.Order) error {
-	existingOrders, err := repositories.GetPendingOrdersByUserID(order.UserID)
+    existingOrders, err := repositories.GetPendingOrdersByUserID(order.UserID)
 
-	if err != nil {
-		return err
-	}
+    if err != nil {
+        return err
+    }
 
-	// Search all pending orders for matching cart items.
-	for _, existingOrder := range existingOrders {
-		if SameOrderItems(existingOrder.Items, order.Items) {
-			*order = existingOrder
+    // Reuse only when cart, address and payment method match.
+    for _, existingOrder := range existingOrders {
 
-			return nil
-		}
-	}
+        sameItems := SameOrderItems(existingOrder.Items, order.Items)
+        sameAddress := existingOrder.Address == order.Address
+        samePaymentMethod := existingOrder.PaymentMethod == order.PaymentMethod
 
-	// No matching pending order found.
-	// Create a new order and deduct stock once.
-	return CreateOrder(order)
+        if sameItems && sameAddress && samePaymentMethod {
+            *order = existingOrder
+            return nil
+        }
+    }
+
+    // No matching pending order found.
+    // Create a new order and deduct stock once.
+    return CreateOrder(order)
 }
 
 func GetOrdersByUserID(userID uint) ([]models.Order, error) {

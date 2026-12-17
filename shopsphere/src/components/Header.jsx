@@ -57,11 +57,20 @@ function Header({
         </>
       ) : (
         <>
-          {isCustomer && (
-            <button className="orders-btn" onClick={() => navigate("/orders")}>
-              📦 My Orders
-            </button>
-          )}
+         {isCustomer && (
+  <>
+    <span className="welcome-user">
+      Hello, {user?.name}! 👋
+    </span>
+
+    <button
+      className="orders-btn"
+      onClick={() => navigate("/orders")}
+    >
+      📦 My Orders
+    </button>
+  </>
+)}
 
           {isAdmin && (
             <button className="orders-btn" onClick={() => navigate("/admin")}>

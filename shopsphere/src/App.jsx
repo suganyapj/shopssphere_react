@@ -1,5 +1,6 @@
 import { useState, useContext, useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
+import ResetPassword from "./pages/ResetPassword";
 import { ShopContext } from "./context/ShopContext";
 import "./App.css";
 import Header from "./components/Header";
@@ -15,6 +16,7 @@ import Payment from "./pages/Payment";
 import OrderSuccess from "./pages/OrderSuccess";
 import OrderHistory from "./pages/OrderHistory";
 import AdminOrders from "./pages/AdminOrders";
+import ForgotPassword from "./pages/ForgotPassword";
 function App() {
   const {
     cart,
@@ -43,22 +45,20 @@ function App() {
     setTheme((currentTheme) => (currentTheme === "light" ? "dark" : "light"));
   }
   //const navigate = useNavigate();
-const [search, setSearch] = useState("");
-const [selectedCategory, setSelectedCategory] = useState("All");
+  const [search, setSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
 
-const [currentPage, setCurrentPage] = useState(1);
-const productsPerPage = 10;
-function handleSearchChange(value) {
-  setSearch(value);
-  setCurrentPage(1);
-}
+  const [currentPage, setCurrentPage] = useState(1);
+  const productsPerPage = 10;
+  function handleSearchChange(value) {
+    setSearch(value);
+    setCurrentPage(1);
+  }
 
-function handleCategoryChange(category) {
-  setSelectedCategory(category);
-  setCurrentPage(1);
-}
-
- 
+  function handleCategoryChange(category) {
+    setSelectedCategory(category);
+    setCurrentPage(1);
+  }
 
   // Filter products by search and category
   const filteredProducts = products.filter((product) => {
@@ -108,6 +108,8 @@ function handleCategoryChange(category) {
             <Route path="/login" element={<Login />} />
 
             <Route path="/register" element={<Register />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
             <Route
               path="/"
               element={
@@ -159,7 +161,7 @@ function handleCategoryChange(category) {
             <Route path="/payment" element={<Payment />} />
             <Route path="/order-success" element={<OrderSuccess />} />
             <Route path="/orders" element={<OrderHistory />} />
-          <Route path="/admin" element={<AdminOrders />} />
+            <Route path="/admin" element={<AdminOrders />} />
           </Routes>
         )}
       </main>
@@ -170,4 +172,3 @@ function handleCategoryChange(category) {
 }
 
 export default App;
-

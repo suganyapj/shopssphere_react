@@ -4,44 +4,44 @@ import { useState } from "react";
 
 function Login() {
   const navigate = useNavigate();
-const { login } = useAuth();
+  const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
 
-async function handleLogin(e) {
-  e.preventDefault();
+  async function handleLogin(e) {
+    e.preventDefault();
 
-  const newErrors = {};
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const newErrors = {};
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  if (!emailPattern.test(email)) {
-    newErrors.email = "Please enter a valid email address.";
+    if (!emailPattern.test(email)) {
+      newErrors.email = "Please enter a valid email address.";
+    }
+
+    if (password.length < 6) {
+      newErrors.password = "Password must contain at least 6 characters.";
+    }
+
+    setErrors(newErrors);
+
+    if (Object.keys(newErrors).length > 0) {
+      return;
+    }
+
+    try {
+      await login(email, password);
+
+      alert("Login successful!");
+      navigate("/");
+    } catch (error) {
+      alert(
+        error.response?.data?.error ||
+          error.message ||
+          "Login failed. Please try again.",
+      );
+    }
   }
-
-  if (password.length < 6) {
-    newErrors.password = "Password must contain at least 6 characters.";
-  }
-
-  setErrors(newErrors);
-
-  if (Object.keys(newErrors).length > 0) {
-    return;
-  }
-
-  try {
-    await login(email, password);
-
-    alert("Login successful!");
-    navigate("/");
-  } catch (error) {
-    alert(
-      error.response?.data?.error ||
-      error.message ||
-      "Login failed. Please try again."
-    );
-  }
-}
 
   return (
     <section className="auth-section">
@@ -58,9 +58,7 @@ async function handleLogin(e) {
             onChange={(e) => setEmail(e.target.value)}
             required
           />
-          {errors.email && (
-            <p className="auth-error">{errors.email}</p>
-          )}
+          {errors.email && <p className="auth-error">{errors.email}</p>}
 
           <label>Password</label>
           <input
@@ -70,9 +68,10 @@ async function handleLogin(e) {
             onChange={(e) => setPassword(e.target.value)}
             required
           />
-          {errors.password && (
-            <p className="auth-error">{errors.password}</p>
-          )}
+          <div className="forgot-password-link">
+            <Link to="/forgot-password">Forgot Password?</Link>
+          </div>
+          {errors.password && <p className="auth-error">{errors.password}</p>}
 
           <button type="submit" className="auth-btn">
             Login
@@ -83,10 +82,7 @@ async function handleLogin(e) {
           Don't have an account? <Link to="/register">Register</Link>
         </p>
 
-        <button
-          className="back-home-btn"
-          onClick={() => navigate("/")}
-        >
+        <button className="back-home-btn" onClick={() => navigate("/")}>
           Back to Shopping
         </button>
       </div>

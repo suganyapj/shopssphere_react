@@ -4,42 +4,37 @@ import api from "../services/api";
 
 const AuthContext = createContext();
 
-function getUserFromToken(token) {
-  try {
-    const payload = token.split(".")[1];
-    const base64 = payload.replace(/-/g, "+").replace(/_/g, "/");
-    const decoded = JSON.parse(atob(base64));
-
-    return {
-      id: decoded.user_id,
-      email: decoded.email,
-      role: decoded.role,
-    };
-  } catch {
-    return null;
-  }
-}
-
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(
     () => localStorage.getItem("token")
   );
 
-  const [user, setUser] = useState(() =>
-    token ? getUserFromToken(token) : null
-  );
+  const [user, setUser] = useState(() => {
+    const savedUser = localStorage.getItem("user");
+
+    try {
+      return savedUser ? JSON.parse(savedUser) : null;
+    } catch {
+      return null;
+    }
+  });
 
   async function login(email, password) {
-    const response = await api.post("/login", { email, password });
+    const response = await api.post("/login", {
+      email,
+      password,
+    });
 
     const newToken = response.data.token;
-    const loggedInUser = getUserFromToken(newToken);
+    const loggedInUser = response.data.user;
 
-    if (!loggedInUser) {
-      throw new Error("Unable to read user details from token.");
+    if (!newToken || !loggedInUser) {
+      throw new Error("Invalid login response.");
     }
 
     localStorage.setItem("token", newToken);
+    localStorage.setItem("user", JSON.stringify(loggedInUser));
+
     setToken(newToken);
     setUser(loggedInUser);
 
@@ -48,6 +43,8 @@ export function AuthProvider({ children }) {
 
   function logout() {
     localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
     setToken(null);
     setUser(null);
   }

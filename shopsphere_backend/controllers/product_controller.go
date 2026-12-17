@@ -3,14 +3,13 @@ package controllers
 import (
 	"net/http"
 	"strconv"
-
+"strings"
 	"errors"
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 	"shopsphere_backend/models"
 	"shopsphere_backend/repositories"
-	"shopsphere_backend/services"
-)
+	"shopsphere_backend/services")
 
 func GetAllProducts(c *gin.Context) {
 	// Default pagination values
@@ -114,6 +113,21 @@ func CreateProduct(c *gin.Context) {
 		})
 		return
 	}
+	product.Name = strings.TrimSpace(product.Name)
+product.Category = strings.TrimSpace(product.Category)
+product.Image = strings.TrimSpace(product.Image)
+product.Description = strings.TrimSpace(product.Description)
+
+if product.Name == "" ||
+    product.Category == "" ||
+    product.Image == "" ||
+    product.Description == "" {
+
+    c.JSON(http.StatusBadRequest, gin.H{
+        "error": "Product fields cannot contain only spaces",
+    })
+    return
+}
 	if err := services.CreateProduct(&product); err != nil {
 
 		if errors.Is(err, repositories.ErrProductAlreadyExists) {

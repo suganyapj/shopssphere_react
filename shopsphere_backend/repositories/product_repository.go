@@ -46,24 +46,32 @@ func GetAllProducts(page, limit int, search, category string) ([]models.Product,
 	return products, total, nil
 }
 
+	
 func CreateProducts(products []models.Product) error {
-	for _, product := range products {
-		var existingProduct models.Product
+    for _, product := range products {
+        var existingProduct models.Product
 
-		result := config.DB.First(&existingProduct, product.ID)
+        result := config.DB.First(&existingProduct, product.ID)
 
-		if result.Error == nil {
-			return ErrProductAlreadyExists
-		}
+        if result.Error == nil {
+            return ErrProductAlreadyExists
+        }
 
-		if !errors.Is(result.Error, gorm.ErrRecordNotFound) {
-			return result.Error
-		}
-	}
+        if !errors.Is(result.Error, gorm.ErrRecordNotFound) {
+            return result.Error
+        }
+    }
 
-	result := config.DB.Create(&products)
-	return result.Error
+    result := config.DB.Create(&products)
+    return result.Error
 }
+
+// Create a single product and retrieve its generated ID
+func CreateProduct(product *models.Product) error {
+    result := config.DB.Create(product)
+    return result.Error
+}
+
 
 func GetProductByID(id int) (models.Product, error) {
 	var product models.Product
@@ -107,6 +115,9 @@ func UpdateProduct(id int, updatedProduct *models.ProductUpdate) error {
 	if updatedProduct.Description != nil {
 		updates["description"] = *updatedProduct.Description
 	}
+	if updatedProduct.Stock != nil {
+    updates["stock"] = *updatedProduct.Stock
+}
 
 	result := config.DB.Model(&models.Product{}).
 		Where("id = ?", id).
