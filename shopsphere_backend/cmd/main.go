@@ -2,6 +2,7 @@ package main
 
 import (
 	"log"
+	"os"
 	"net/http"
 	"shopsphere_backend/config"
 	"shopsphere_backend/controllers"
@@ -35,11 +36,17 @@ func main() {
 	}
 
 	r := gin.Default()
-	r.Use(cors.New(cors.Config{
-		AllowOrigins: []string{"http://localhost:5173"},
-		AllowMethods: []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
-		AllowHeaders: []string{"Origin", "Content-Type", "Authorization"},
-	}))
+	frontendURL := os.Getenv("FRONTEND_URL")
+if frontendURL == "" {
+    frontendURL = "http://localhost:5173"
+}
+
+r.Use(cors.New(cors.Config{
+    AllowOrigins: []string{frontendURL},
+    AllowMethods: []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
+    AllowHeaders: []string{"Origin", "Content-Type", "Authorization"},
+}))
+	
 	r.GET("/", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{
 			"message": "ShopSphere API is running",
@@ -54,9 +61,27 @@ func main() {
 
 	r.GET("/api/products", controllers.GetAllProducts)
 	r.GET("/api/products/:id", controllers.GetProductByID)
-	r.POST("/api/products", controllers.CreateProduct)
-	r.PUT("/api/products/:id", controllers.UpdateProduct)
-	r.DELETE("/api/products/:id", controllers.DeleteProduct)
+	// r.POST("/api/products", controllers.CreateProduct)
+	// r.PUT("/api/products/:id", controllers.UpdateProduct)
+	// r.DELETE("/api/products/:id", controllers.DeleteProduct)
+
+	r.POST("/api/products",
+    middleware.AuthMiddleware(),
+    middleware.RequireRole("admin"),
+    controllers.CreateProduct,
+)
+
+r.PUT("/api/products/:id",
+    middleware.AuthMiddleware(),
+    middleware.RequireRole("admin"),
+    controllers.UpdateProduct,
+)
+
+r.DELETE("/api/products/:id",
+    middleware.AuthMiddleware(),
+    middleware.RequireRole("admin"),
+    controllers.DeleteProduct,
+)
 	r.POST("/api/register", controllers.RegisterUser)
 	r.POST("/api/reset-password", controllers.ResetPassword)
 	r.POST("/api/login", controllers.LoginUser)
@@ -185,5 +210,12 @@ func main() {
     middleware.AuthMiddleware(),
     controllers.CancelMyOrder,
 )
-	r.Run(":8080")
+port := os.Getenv("PORT")
+if port == "" {
+    port = "8080"
+}
+
+if err := r.Run(":" + port); err != nil {
+    log.Fatal("Server failed to start:", err)
+}
 }
