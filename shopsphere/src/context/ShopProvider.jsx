@@ -7,9 +7,10 @@ import { useAuth } from "./AuthContext";
 function ShopProvider({ children }) {
   const { user, isAuthenticated } = useAuth();
 
-  const userKey = isAuthenticated && user?.id
-    ? String(user.id)
-    : "guest";
+  const userKey =
+    isAuthenticated && user?.id ? String(user.id) : "guest";
+
+  const [loadedUserKey, setLoadedUserKey] = useState(null);
 
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -47,42 +48,54 @@ function ShopProvider({ children }) {
       );
 
       setCart(savedCart ? JSON.parse(savedCart) : []);
-      setWishlist(savedWishlist ? JSON.parse(savedWishlist) : []);
+      setWishlist(
+        savedWishlist ? JSON.parse(savedWishlist) : []
+      );
+
+      setLoadedUserKey(userKey);
     } catch (error) {
       console.error("Unable to load shopping data:", error);
+
       setCart([]);
       setWishlist([]);
+      setLoadedUserKey(userKey);
     }
   }, [userKey]);
 
-  // Save cart for the current customer
+  // Save cart only after the correct user's data is loaded
   useEffect(() => {
+    if (loadedUserKey !== userKey) return;
+
     localStorage.setItem(
       `shopsphere-cart-${userKey}`,
       JSON.stringify(cart)
     );
-  }, [cart, userKey]);
+  }, [cart, userKey, loadedUserKey]);
 
-  // Save wishlist for the current customer
+  // Save wishlist only after the correct user's data is loaded
   useEffect(() => {
+    if (loadedUserKey !== userKey) return;
+
     localStorage.setItem(
       `shopsphere-wishlist-${userKey}`,
       JSON.stringify(wishlist)
     );
-  }, [wishlist, userKey]);
+  }, [wishlist, userKey, loadedUserKey]);
 
+  // Clear cart
   function clearCart() {
     setCart([]);
   }
 
+  // Add product to cart
   function addToCart(product) {
-    setCart(currentCart => {
+    setCart((currentCart) => {
       const existingProduct = currentCart.find(
-        item => item.id === product.id
+        (item) => item.id === product.id
       );
 
       if (existingProduct) {
-        return currentCart.map(item =>
+        return currentCart.map((item) =>
           item.id === product.id
             ? { ...item, quantity: item.quantity + 1 }
             : item
@@ -93,9 +106,10 @@ function ShopProvider({ children }) {
     });
   }
 
+  // Increase quantity
   function increaseQuantity(id) {
-    setCart(currentCart =>
-      currentCart.map(item =>
+    setCart((currentCart) =>
+      currentCart.map((item) =>
         item.id === id
           ? { ...item, quantity: item.quantity + 1 }
           : item
@@ -103,40 +117,46 @@ function ShopProvider({ children }) {
     );
   }
 
+  // Decrease quantity
   function decreaseQuantity(id) {
-    setCart(currentCart =>
+    setCart((currentCart) =>
       currentCart
-        .map(item =>
+        .map((item) =>
           item.id === id
             ? { ...item, quantity: item.quantity - 1 }
             : item
         )
-        .filter(item => item.quantity > 0)
+        .filter((item) => item.quantity > 0)
     );
   }
 
+  // Remove product from cart
   function removeFromCart(id) {
-    setCart(currentCart =>
-      currentCart.filter(item => item.id !== id)
+    setCart((currentCart) =>
+      currentCart.filter((item) => item.id !== id)
     );
   }
 
+  // Add or remove product from wishlist
   function toggleWishlist(product) {
-    setWishlist(currentWishlist => {
+    setWishlist((currentWishlist) => {
       const exists = currentWishlist.some(
-        item => item.id === product.id
+        (item) => item.id === product.id
       );
 
       return exists
-        ? currentWishlist.filter(item => item.id !== product.id)
+        ? currentWishlist.filter(
+            (item) => item.id !== product.id
+          )
         : [...currentWishlist, product];
     });
   }
 
+  // Move product from cart to wishlist
   function moveToWishlist(product) {
-    setWishlist(currentWishlist => {
+    setWishlist((currentWishlist) => {
       const exists = currentWishlist.some(
-        item => item.id === product.id
+        (item) => item.id === product.id
       );
 
       return exists
@@ -159,12 +179,18 @@ function ShopProvider({ children }) {
         toggleWishlist,
         moveToWishlist,
         clearCart,
+
         cartCount: cart.reduce(
-          (total, item) => total + item.quantity, 0
+          (total, item) => total + item.quantity,
+          0
         ),
+
         cartTotal: cart.reduce(
-          (total, item) => total + item.price * item.quantity, 0
+          (total, item) =>
+            total + item.price * item.quantity,
+          0
         ),
+
         products,
         loading,
         error,
